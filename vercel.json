@@ -3,6 +3,31 @@
   "version": 2,
   "redirects": [
     {
+      "source": "/shadowclan/stonefur-warrior-cats.html",
+      "destination": "/riverclan/stonefur-warrior-cats.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/shadowclan/waspwhisker-warrior-cats.html",
+      "destination": "/skyclan/waspwhisker-warrior-cats.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/riverclan/gorsestar-warrior-cats.html",
+      "destination": "/windclan/gorsestar-warrior-cats.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/riverclan/sasha-warrior-cats.html",
+      "destination": "/kittypet/sasha-warrior-cats.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/thunderclan/millie-warrior-cats.html",
+      "destination": "/kittypet/millie-warrior-cats.html",
+      "statusCode": 301
+    },
+    {
       "source": "/cat/",
       "destination": "/clan/",
       "statusCode": 301
