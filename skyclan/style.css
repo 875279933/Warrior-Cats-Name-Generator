@@ -67,3 +67,11 @@ footer a:hover{text-decoration:underline}
 .timeline-marker{width:40px;height:40px;border-radius:50%;background:#2c3e2f;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
 .timeline-content h4{margin:0 0 .3rem;color:#2c3e2f}
 .timeline-content p{margin:0;font-size:.9rem;color:#5a4a3a}
+/* naming reference block on character pages */
+table.tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin:.8rem 0;background:#fff}
+table.tbl th,table.tbl td{text-align:left;padding:.5rem .65rem;border-bottom:1px solid #f0e2d0;vertical-align:top}
+table.tbl th{background:#faf5ea;color:#2c3e2f;font-size:.76rem;text-transform:uppercase;letter-spacing:.4px}
+table.tbl td b{color:#2c3e2f}
+nav.breadcrumb{font-size:.82rem;margin:.6rem 0 0;opacity:.9}
+nav.breadcrumb a{color:#f7d98c}
+nav.breadcrumb span{opacity:.85}

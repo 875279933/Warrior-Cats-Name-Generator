@@ -69,3 +69,11 @@ footer a:hover{text-decoration:underline}
 .link-accent{color:#b45a35}
 .warrior-link{text-decoration:none;color:inherit}
 .header-sub{color:#e9e2d4;margin-top:.5rem;font-size:.9rem}
+/* naming reference block on character pages */
+table.tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin:.8rem 0;background:#fff}
+table.tbl th,table.tbl td{text-align:left;padding:.5rem .65rem;border-bottom:1px solid #f0e2d0;vertical-align:top}
+table.tbl th{background:#faf5ea;color:#2c3e2f;font-size:.76rem;text-transform:uppercase;letter-spacing:.4px}
+table.tbl td b{color:#2c3e2f}
+nav.breadcrumb{font-size:.82rem;margin:.6rem 0 0;opacity:.9}
+nav.breadcrumb a{color:#f7d98c}
+nav.breadcrumb span{opacity:.85}
