@@ -1,0 +1,10 @@
+/* Shared generator navigation + breadcrumb, used by pages that do not load wc-page.css */
+.site-nav{margin-bottom:1rem}
+.nav-row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.5rem}
+.nav-row a{color:#f7d98c;text-decoration:none;font-size:.85rem;font-weight:600;padding:.3rem .7rem;border-radius:30px;border:1px solid rgba(247,217,140,.35)}
+.nav-row a:hover{background:rgba(247,217,140,.15);color:#fff}
+.nav-row a.current{background:#e6b422;color:#2c3e2f;border-color:#e6b422}
+.nav-row .nav-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.6px;opacity:.75;margin-right:.2rem;color:#fff}
+.breadcrumb{font-size:.8rem;opacity:.85;margin-top:.5rem}
+.breadcrumb a{color:#f7d98c}
+.breadcrumb span{opacity:.7}
