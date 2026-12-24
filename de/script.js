@@ -10,33 +10,42 @@ var currentEyes=["#C9B45B","#6A9C78","#4B7BA0","#7F6E48","#E6B422","#4B7BA0","#5
 var currentPattern=["gestreift","gepunktet","einfarbig","einfarbig","gepunktet","gestreift","einfarbig","einfarbig"];
 
 var defaultCats=[
-  {name:"Flammenstern",fur:"#E5942B",eyes:"#6A9C78",pattern:"einfarbig",role:"Krieger"},
-  {name:"Fleckblatt",fur:"#D48C54",eyes:"#C9B45B",pattern:"gepunktet",role:"Heiler"},
-  {name:"Distelpfote",fur:"#8B5A2B",eyes:"#C9B45B",pattern:"gestreift",role:"Lehrling"},
-  {name:"Einauge",fur:"#808080",eyes:"#4B7BA0",pattern:"einfarbig",role:"Ältester"},
-  {name:"Moskit",fur:"#AC8E68",eyes:"#E6B422",pattern:"gepunktet",role:"Kit"},
-  {name:"Blaustern",fur:"#808080",eyes:"#4B7BA0",pattern:"gestreift",role:"Anführer"},
-  {name:"Sonn",fur:"#DAB07A",eyes:"#5F8B6F",pattern:"einfarbig",role:"Einzelgänger"},
-  {name:"Goldblume",fur:"#E3B87C",eyes:"#D49B3B",pattern:"einfarbig",role:"Königin"}
+  {name:"Brombeerekralle",fur:"#E5942B",eyes:"#6A9C78",pattern:"einfarbig",role:"Krieger"},
+  {name:"Rußfarn",fur:"#D48C54",eyes:"#C9B45B",pattern:"gepunktet",role:"Heiler"},
+  {name:"Fleckpfote",fur:"#8B5A2B",eyes:"#C9B45B",pattern:"gestreift",role:"Lehrling"},
+  {name:"Nebelmantel",fur:"#808080",eyes:"#4B7BA0",pattern:"einfarbig",role:"Ältester"},
+  {name:"Sturmkit",fur:"#AC8E68",eyes:"#E6B422",pattern:"gepunktet",role:"Kit"},
+  {name:"Glutstern",fur:"#808080",eyes:"#4B7BA0",pattern:"gestreift",role:"Anführer"},
+  {name:"Turmfalke",fur:"#DAB07A",eyes:"#5F8B6F",pattern:"einfarbig",role:"Einzelgänger"},
+  {name:"Zederhonig",fur:"#E3B87C",eyes:"#D49B3B",pattern:"einfarbig",role:"Königin"}
 ];
 
 var kitSuffixes=["kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit"];
 var leaderSuffixes=["stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern"];
-var lonerNames=["Sonn","Streif","Fleck","Hopps","Schmutz","Hattie","Jake","Rauch","Tigerstern","Dunkelstreif","Ahornblatt","Silberstrom","Gelbfang","Steinfell","Sturmfell","Bach","Spitzmauspfote","Mottenflügel","Schlammkralle","Krake","Kralle","Moosfeuer","Rabenkralle"];
 var queenSuffixes=["blume","blattkrone","licht","morgengrauen","brise","blatt","beere","honig","sonne","mond","wolke","tropfen","tau","samen","farn","moos","blüte","knospe","herz","geist","glanz","nest","mutter"];
 
-var roleSuffixes={"Krieger":["kralle","herz","streifen","sprung","schatten","whisker","blüte","brise","lied","pelz","glanz","flug","feder","sturm","lohe","morgengrauen","blattkrone","wolke","dorn","flügel","fangzahn","blatt","zweig"],"Heiler":["teich","farn","maske","nase","ohr","bach","mond","spritzer","welle","büschel","beere","wurzel","tau","nebel","flüstern","traum","blick","atem","licht","kraut","blattkrone","schatten","strom"],"Lehrling":["pfote","tritt","schritt","pfad","weg","lauf","spurt","kundschafter","sucher","wächter","hüter","renner","kletterer","fischer","jäger","kämpfer","sammler","patrouille","schleicher","pirsch","fährte","trift","wind"],"Ältester":["schwanz","pelz","fell","mantel","whisker","zahn","kralle","auge","blick","atem","schritt","ruhe","schatten","staub","stein","rinde","moos","wolke","reif","schnee","glut","dämmerung","herbst"],"Kit":["kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit"],"Anführer":["stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern"],"Einzelgänger":[""],"Königin":["blume","blattkrone","licht","morgengrauen","brise","blatt","beere","honig","sonne","mond","wolke","tropfen","tau","samen","farn","moos","blüte","knospe","herz","geist","glanz","nest"]};
+var roleSuffixes={"Krieger":["kralle","herz","streifen","sprung","schatten","whisker","blüte","brise","lied","pelz","glanz","flug","feder","sturm","lohe","morgengrauen","blattkrone","wolke","dorn","flügel","fangzahn","blatt","zweig"],"Heiler":["teich","farn","maske","nase","ohr","bach","mond","spritzer","welle","büschel","beere","wurzel","tau","nebel","flüstern","traum","blick","atem","licht","kraut","blattkrone","schatten","strom"],"Lehrling":["pfote"],"Ältester":["schwanz","pelz","fell","mantel","whisker","zahn","kralle","auge","blick","atem","schritt","ruhe","schatten","staub","stein","rinde","moos","wolke","reif","schnee","glut","dämmerung","herbst"],"Kit":["kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit","kit"],"Anführer":["stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern","stern"],"Einzelgänger":[""],"Königin":["blume","blattkrone","licht","morgengrauen","brise","blatt","beere","honig","sonne","mond","wolke","tropfen","tau","samen","farn","moos","blüte","knospe","herz","geist","glanz","nest"]};
 
 var furMap={"#C49A6C":"sandbraun","#8B5A2B":"warmes kastanienbraun","#A5673F":"rötlich braun","#D48C54":"goldener bernstein","#B87333":"kupfer","#6F4A2E":"dunkles umbra","#AC8E68":"rehfarben","#E3B87C":"blasses honiggelb","#5D4A2C":"reiche erdfarbe","#AA7C4A":"gelblich braun","#CC9966":"helle bronze","#9C6B3E":"rinde","#7C5C3A":"schlammbraun","#3B2A1F":"dunkler schatten","#808080":"schiefergrau","#2E2E2E":"holzkohle schwarz","#F5F5F5":"schneeweiß","#E5942B":"feurig ingwer","#DAB07A":"weiche sahne","#A06A3B":"zimt","#CF8E5A":"pfirsichfell","#84613B":"staubiges braun"};
 var eyeMap={"#C9B45B":"goldener bernstein","#6A9C78":"tiefes moosgrün","#4B7BA0":"eisiges blau","#D49B3B":"helle sonne","#B87333":"kupfer","#5F8B6F":"waldgrün","#E6B422":"gelbe lohe","#7F6E48":"haselnuss","#7A9C6E":"blasses jadegrün"};
 
+var canonNames=["Feuerstern","Blaustern","Tigerstern","Tigerkralle","Gelbfang","Silberstrom","Sturmfell","Steinfell","Dunkelstreif","Ahornblatt","Mottenflügel","Schlammkralle","Spitzmauspfote","Distelpfote","Fleckblatt","Einauge","Goldblume","Moosjunges","Rabenpfote","Graustreif","Sandsturm","Eichhornflug","Brombeerkralle","Blattsee","Krähenfeder","Federschweif","Tallstern","Einstern","Windstern","Leopardstern","Nebelstern","Schwarzstern","Bruchstern","Nachtstern","Ebereschenstern","Blattstern","Wolkenstern","Himmelswächter","ScharfeKralle","Echolied","Krähenpfote","Windpelz","Heideschwanz","Habichtfrost","Farnpelz","Dornkralle","Hellherz","Aschenpelz","Staubpelz","Langschwanz","Weißsturm","Löwenherz","Rotschwanz","Rosenschwanz","Laufwind","Mausfell","Efeusee","Stechpalmenblatt","Häherfeder","Löwenflamme","Taubenflug","Rost","Schmutz","Hopps","Rabe","Hattie","Jake","Millie","Purdy","Sasha","Bella","Cody","Henry","Prinzessin","Gerste","Klinge","Grit","Tansy","Fleck"];
 function generateName(role){
   if(role==="Einzelgänger"){
-    var lonerPool=["Sonn","Streif","Fleck","Hopps","Schmutz","Hattie","Jake","Rauch","Rabenkralle","Gerste","Purdy","Rabe","Flammen schwanz","Stab","Krähe","Falke","Eule","Sperling","Meise","Zaunkönig","Rotschwanz","kiesel","Stein"];
-    return lonerPool[Math.floor(Math.random()*lonerPool.length)];
+    var lonerPool=["Flammenschwanz","Kiesel","Fenchel","Salz","Lärche","Wacholder","Turmfalke","Malve","Nessel","Pfeffer","Zobel","Distel","Schafgarbe","Dohle","Docht","Safran","Talg","Hecht","Mergel","Schwade","Tarn","Kehle","Egge","Ried"];
+    var pick=lonerPool[Math.floor(Math.random()*lonerPool.length)];
+    for(var t=0;t<8&&canonNames.indexOf(pick)!==-1;t++){
+      pick=lonerPool[Math.floor(Math.random()*lonerPool.length)];
+    }
+    return pick;
   }
   var pool=(role && roleSuffixes[role])?roleSuffixes[role]:suffixes;
-  return prefixes[Math.floor(Math.random()*prefixes.length)]+pool[Math.floor(Math.random()*pool.length)];
+  var n="";
+  for(var t=0;t<12;t++){
+    n=prefixes[Math.floor(Math.random()*prefixes.length)]+pool[Math.floor(Math.random()*pool.length)];
+    if(canonNames.indexOf(n)===-1){break;}
+  }
+  return n;
 }
 
 function randomAppearance(idx){

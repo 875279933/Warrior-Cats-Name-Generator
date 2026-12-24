@@ -10,33 +10,42 @@ var currentEyes=["#C9B45B","#6A9C78","#4B7BA0","#7F6E48","#E6B422","#4B7BA0","#5
 var currentPattern=["tigrato","macchiato","solido","solido","macchiato","tigrato","solido","solido"];
 
 var defaultCats=[
-  {name:"Stella di Fuoco",fur:"#E5942B",eyes:"#6A9C78",pattern:"solido",role:"Guerriero"},
-  {name:"Foglia Macchiata",fur:"#D48C54",eyes:"#C9B45B",pattern:"macchiato",role:"Medico"},
-  {name:"Zampa di Cardo",fur:"#8B5A2B",eyes:"#C9B45B",pattern:"tigrato",role:"Apprendista"},
-  {name:"Un-occhio",fur:"#808080",eyes:"#4B7BA0",pattern:"solido",role:"Anziano"},
-  {name:"Cucciolo di Muschio",fur:"#AC8E68",eyes:"#E6B422",pattern:"macchiato",role:"Cucciolo"},
-  {name:"Stella Blu",fur:"#808080",eyes:"#4B7BA0",pattern:"tigrato",role:"Capo"},
-  {name:"Luce",fur:"#DAB07A",eyes:"#5F8B6F",pattern:"solido",role:"Solitario"},
-  {name:"Fiore Dorato",fur:"#E3B87C",eyes:"#D49B3B",pattern:"solido",role:"Regina"}
+  {name:"Rovoartiglio",fur:"#E5942B",eyes:"#6A9C78",pattern:"solido",role:"Guerriero"},
+  {name:"Fuligginefelce",fur:"#D48C54",eyes:"#C9B45B",pattern:"macchiato",role:"Medico"},
+  {name:"Macchiazampa",fur:"#8B5A2B",eyes:"#C9B45B",pattern:"tigrato",role:"Apprendista"},
+  {name:"Nebbiamanto",fur:"#808080",eyes:"#4B7BA0",pattern:"solido",role:"Anziano"},
+  {name:"Tempestacuccio",fur:"#AC8E68",eyes:"#E6B422",pattern:"macchiato",role:"Cucciolo"},
+  {name:"Bracestella",fur:"#808080",eyes:"#4B7BA0",pattern:"tigrato",role:"Capo"},
+  {name:"Gheppio",fur:"#DAB07A",eyes:"#5F8B6F",pattern:"solido",role:"Solitario"},
+  {name:"Cedromiele",fur:"#E3B87C",eyes:"#D49B3B",pattern:"solido",role:"Regina"}
 ];
 
 var kitSuffixes=["cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio"];
 var leaderSuffixes=["stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella"];
-var lonerNames=["Luce","Striscia","Toppa","Salto","Macchia","Hattie","Jake","Fumo","Zampa di Corvo","Orzo","Purdy","Corvo","Coda di Fiamma","Bastone","Cornacchia","Falco","Gufo","Passero","Ghiandaia","Scricciolo","Pettirosso","Ciottolo","Pietra"];
 var queenSuffixes=["fiore","petalo","luce","alba","brezza","foglia","bacca","miele","sole","luna","nuvola","goccia","rugiada","seme","felce","muschio","bocciolo","sboccio","cuore","spirito","splendore","nido","madre"];
 
-var roleSuffixes={"Guerriero":["artiglio","cuore","striscia","balzo","ombra","baffi","fiore","brezza","canto","mantello","splendore","volo","piuma","tempesta","fiammata","alba","petalo","nuvola","spina","ala","zanna","foglia","ramo"],"Medico":["pozza","felce","maschera","naso","orecchio","ruscello","luna","spruzzo","increspatura","ciuffo","bacca","radice","rugiada","nebbia","sussurro","sogno","sguardo","respiro","luce","erba","petalo","ombra","corrente"],"Apprendista":["zampa","falcata","passo","sentiero","via","scatto","sprinter","esploratore","cercatore","osservatore","curatore","corridore","arrampicatore","pescatore","cacciatore","combattente","raccoglitore","pattuglia","inseguitore","pista","deriva","veloce"],"Anziano":["coda","mantello","pelo","manto","baffi","dente","artiglio","occhio","sguardo","respiro","passo","riposo","ombra","polvere","pietra","corteccia","muschio","nuvola","brina","neve","brace","crepuscolo","caduta"],"Cucciolo":["cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio"],"Capo":["stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella"],"Solitario":[""],"Regina":["fiore","petalo","luce","alba","brezza","foglia","bacca","miele","sole","luna","nuvola","goccia","rugiada","seme","felce","muschio","bocciolo","sboccio","cuore","spirito","splendore","nid"]};
+var roleSuffixes={"Guerriero":["artiglio","cuore","striscia","balzo","ombra","baffi","fiore","brezza","canto","mantello","splendore","volo","piuma","tempesta","fiammata","alba","petalo","nuvola","spina","ala","zanna","foglia","ramo"],"Medico":["pozza","felce","maschera","naso","orecchio","ruscello","luna","spruzzo","increspatura","ciuffo","bacca","radice","rugiada","nebbia","sussurro","sogno","sguardo","respiro","luce","erba","petalo","ombra","corrente"],"Apprendista":["zampa"],"Anziano":["coda","mantello","pelo","manto","baffi","dente","artiglio","occhio","sguardo","respiro","passo","riposo","ombra","polvere","pietra","corteccia","muschio","nuvola","brina","neve","brace","crepuscolo","caduta"],"Cucciolo":["cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio","cuccio"],"Capo":["stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella","stella"],"Solitario":[""],"Regina":["fiore","petalo","luce","alba","brezza","foglia","bacca","miele","sole","luna","nuvola","goccia","rugiada","seme","felce","muschio","bocciolo","sboccio","cuore","spirito","splendore","nid"]};
 
 var furMap={"#C49A6C":"marrone sabbia","#8B5A2B":"castano caldo","#A5673F":"rossiccio","#D48C54":"ambra dorata","#B87333":"rame","#6F4A2E":"ombra profonda","#AC8E68":"daino","#E3B87C":"miele pallido","#5D4A2C":"terra ricca","#AA7C4A":"tanè","#CC9966":"bronzo chiaro","#9C6B3E":"corteccia","#7C5C3A":"fangoso","#3B2A1F":"ombra scura","#808080":"grigio ardesia","#2E2E2E":"carbone nero","#F5F5F5":"bianco neve","#E5942B":"zenzero ardente","#DAB07A":"crema morbida","#A06A3B":"cannella","#CF8E5A":"pesca","#84613B":"marrone polveroso"};
 var eyeMap={"#C9B45B":"ambra dorata","#6A9C78":"verde muschio profondo","#4B7BA0":"blu ghiacciato","#D49B3B":"sole brillante","#B87333":"rame","#5F8B6F":"verde foresta","#E6B422":"lampo giallo","#7F6E48":"nocciola","#7A9C6E":"giada pallida"};
 
+var canonNames=["Stella di Fuoco","Stella Blu","Stella della Tigre","Artiglio della Tigre","Zanna Gialla","Ruscello d'Argento","Mantello di Tempesta","Mantello di Pietra","Striscia Scura","Foglia d'Acero","Ala di Falena","Artiglio di Fango","Zampa di Toporagno","Zampa di Cardo","Foglia Macchiata","Un-occhio","Fiore Dorato","Cucciolo di Muschio","Zampa di Corvo","Striscia Grigia","Tempesta di Sabbia","Volo dello Scoiattolo","Artiglio di Rovo","Luna di Foglia","Piuma di Corvo","Coda di Piuma","Stella della Tigre","Stella Nera","Stella Spezzata","Stella della Notte","Stella di Foglia","Stella delle Nuvole","Vedetta del Cielo","Artiglio Affilato","Canto d'Eco","Mantello di Brezza","Coda di Erica","Gelo di Falco","Mantello di Felce","Artiglio di Spina","Cuore Chiaro","Mantello di Cenere","Mantello di Polvere","Coda Lunga","Tempesta Bianca","Cuore di Leone","Coda Rossa","Coda di Rosa","Vento Corridore","Mantello di Topo","Stagno d'Edera","Foglia d'Agrifoglio","Piuma di Ghiandaia","Fiamma di Leone","Volo di Colomba","Ruggine","Macchia","Salto","Hattie","Jake","Millie","Purdy","Sasha","Bella","Cody","Henry","Principessa","Orzo","Grit","Tanaceto","Toppa"];
 function generateName(role){
   if(role==="Solitario"){
-    var lonerPool=["Luce","Striscia","Toppa","Salto","Macchia","Hattie","Jake","Fumo","Zampa di Corvo","Orzo","Purdy","Corvo","Coda di Fiamma","Bastone","Cornacchia","Falco","Gufo","Passero","Ghiandaia","Scricciolo","Pettirosso","Ciottolo","Pietra"];
-    return lonerPool[Math.floor(Math.random()*lonerPool.length)];
+    var lonerPool=["Corvo","Finocchio","Salamoia","Ciottolo","Larice","Ginepro","Gheppio","Malva","Ortica","Pepe","Zibellino","Cardo","Vespero","Achillea","Gracchio","Stoppino","Zafferano","Sego","Luccio","Marna","Breccia","Tarn","Gola","Erpice","Carice"];
+    var pick=lonerPool[Math.floor(Math.random()*lonerPool.length)];
+    for(var t=0;t<8&&canonNames.indexOf(pick)!==-1;t++){
+      pick=lonerPool[Math.floor(Math.random()*lonerPool.length)];
+    }
+    return pick;
   }
   var pool=(role && roleSuffixes[role])?roleSuffixes[role]:suffixes;
-  return prefixes[Math.floor(Math.random()*prefixes.length)]+pool[Math.floor(Math.random()*pool.length)];
+  var n="";
+  for(var t=0;t<12;t++){
+    n=prefixes[Math.floor(Math.random()*prefixes.length)]+pool[Math.floor(Math.random()*pool.length)];
+    if(canonNames.indexOf(n)===-1){break;}
+  }
+  return n;
 }
 
 function randomAppearance(idx){

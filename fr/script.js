@@ -10,33 +10,42 @@ var currentEyes=["#C9B45B","#6A9C78","#4B7BA0","#7F6E48","#E6B422","#4B7BA0","#5
 var currentPattern=["tigré","moucheté","uni","uni","moucheté","tigré","uni","uni"];
 
 var defaultCats=[
-  {name:"Étoile de Feu",fur:"#E5942B",eyes:"#6A9C78",pattern:"uni",role:"Guerrier"},
-  {name:"FeuilleMouchetée",fur:"#D48C54",eyes:"#C9B45B",pattern:"moucheté",role:"Guérisseur"},
-  {name:"Patte de Chardon",fur:"#8B5A2B",eyes:"#C9B45B",pattern:"tigré",role:"Apprenti"},
-  {name:"Un-oeil",fur:"#808080",eyes:"#4B7BA0",pattern:"uni",role:"Ancien"},
-  {name:"Petit Mousse",fur:"#AC8E68",eyes:"#E6B422",pattern:"moucheté",role:"Bébé"},
-  {name:"Étoile Bleue",fur:"#808080",eyes:"#4B7BA0",pattern:"tigré",role:"Chef"},
-  {name:"Soleil",fur:"#DAB07A",eyes:"#5F8B6F",pattern:"uni",role:"Solitaire"},
-  {name:"Fleur Dorée",fur:"#E3B87C",eyes:"#D49B3B",pattern:"uni",role:"Reine"}
+  {name:"Brindillegriffe",fur:"#E5942B",eyes:"#6A9C78",pattern:"uni",role:"Guerrier"},
+  {name:"Suiefougère",fur:"#D48C54",eyes:"#C9B45B",pattern:"moucheté",role:"Guérisseur"},
+  {name:"Mouchetépatte",fur:"#8B5A2B",eyes:"#C9B45B",pattern:"tigré",role:"Apprenti"},
+  {name:"Brumemanteau",fur:"#808080",eyes:"#4B7BA0",pattern:"uni",role:"Ancien"},
+  {name:"Tempêteon",fur:"#AC8E68",eyes:"#E6B422",pattern:"moucheté",role:"Bébé"},
+  {name:"Embrasementétoile",fur:"#808080",eyes:"#4B7BA0",pattern:"tigré",role:"Chef"},
+  {name:"Mauve",fur:"#DAB07A",eyes:"#5F8B6F",pattern:"uni",role:"Solitaire"},
+  {name:"Cèdremiel",fur:"#E3B87C",eyes:"#D49B3B",pattern:"uni",role:"Reine"}
 ];
 
 var kitSuffixes=["on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on"];
 var leaderSuffixes=["étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile"];
-var lonerNames=["Soleil","Rayure","Patch","Bounce","Smudge","Hattie","Jake","Fumée","Patte de Corbeau","Orge","Purdy","Corbeau","Queue de Flamme","Bâton","Corneille","Faucon","Hibou","Moineau","Geai","Roitelet","Rougegorge","Galet","Pierre"];
 var queenSuffixes=["fleur","pétale","lumière","aube","brise","feuille","baie","miel","soleil","lune","nuage","goutte","rosée","graine","fougère","mousse","fleur","éclose","coeur","esprit","lueur","nid","mère"];
 
-var roleSuffixes={"Guerrier":["griffe","coeur","rayure","bond","ombre","moustache","fleur","brise","chant","pelage","lueur","vol","plume","tempête","flare","aube","pétale","nuage","épine","aile","croc","feuille","branche"],"Guérisseur":["vallon","fougère","masque","nez","oreille","ruisseau","lune","éclaboussure","ondée","houppe","baie","racine","rosée","brume","murmure","rêve","regard","souffle","lumière","plante","pétale","ombre","courant"],"Apprenti":["patte","enjambée","pas","sentier","chemin","bond","dash","éclaireur","chercheur","observateur","soigneur","coureur","grimpeur","pêcheur","chasseur","combattant","cueilleur","patrouille","traqueur","piste","dérive","vif"],"Ancien":["queue","pelage","poil","manteau","moustache","dent","griffe","oeil","regard","souffle","pas","repos","ombre","poussière","pierre","écorce","mousse","nuage","givre","neige","braise","crépuscule","chute"],"Bébé":["on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on"],"Chef":["étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile"],"Solitaire":[""],"Reine":["fleur","pétale","lumière","aube","brise","feuille","baie","miel","soleil","lune","nuage","goutte","rosée","graine","fougère","mousse","fleur","éclose","coeur","esprit","lueur","nid"]};
+var roleSuffixes={"Guerrier":["griffe","coeur","rayure","bond","ombre","moustache","fleur","brise","chant","pelage","lueur","vol","plume","tempête","flare","aube","pétale","nuage","épine","aile","croc","feuille","branche"],"Guérisseur":["vallon","fougère","masque","nez","oreille","ruisseau","lune","éclaboussure","ondée","houppe","baie","racine","rosée","brume","murmure","rêve","regard","souffle","lumière","plante","pétale","ombre","courant"],"Apprenti":["patte"],"Ancien":["queue","pelage","poil","manteau","moustache","dent","griffe","oeil","regard","souffle","pas","repos","ombre","poussière","pierre","écorce","mousse","nuage","givre","neige","braise","crépuscule","chute"],"Bébé":["on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on","on"],"Chef":["étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile","étoile"],"Solitaire":[""],"Reine":["fleur","pétale","lumière","aube","brise","feuille","baie","miel","soleil","lune","nuage","goutte","rosée","graine","fougère","mousse","fleur","éclose","coeur","esprit","lueur","nid"]};
 
 var furMap={"#C49A6C":"brun sableux","#8B5A2B":"châtain chaud","#A5673F":"rousse","#D48C54":"ambre doré","#B87333":"cuivre","#6F4A2E":"ombre profonde","#AC8E68":"faon","#E3B87C":" miel pâle","#5D4A2C":"terre riche","#AA7C4A":"tanné","#CC9966":"bronze clair","#9C6B3E":"écorce","#7C5C3A":"boueux","#3B2A1F":"ombre sombre","#808080":"gris ardoise","#2E2E2E":"noir charbon","#F5F5F5":"blanc neige","#E5942B":"gingembre ardent","#DAB07A":"crème doux","#A06A3B":"cannelle","#CF8E5A":"pêche","#84613B":"brun poussiéreux"};
 var eyeMap={"#C9B45B":"ambre doré","#6A9C78":"vert mousse profond","#4B7BA0":"bleu glacial","#D49B3B":"soleil brillant","#B87333":"cuivre","#5F8B6F":"vert forêt","#E6B422":"éclair jaune","#7F6E48":"noisette","#7A9C6E":"jade pâle"};
 
+var canonNames=["Étoile de Feu","Étoile Bleue","Étoile du Tigre","Griffe du Tigre","Croc Jaune","Rivière d'Argent","Pelage d'Orage","Pelage de Pierre","Rayure Noire","Feuille d'Érable","Aile de Papillon","Griffe de Boue","Patte de Musaraigne","Patte de Chardon","Feuille Mouchetée","Un-œil","Fleur Dorée","Petit Mousse","Patte de Corbeau","Rayure Grise","Tempête de Sable","Vol de l'Écureuil","Griffe de Ronce","Lune de Feuille","Plume de Corbeau","Queue de Plume","Étoile du Tigre","Étoile de la Mort","Étoile Noire","Étoile Brisée","Étoile du Soir","Étoile de Feuille","Étoile des Nuages","Veilleur du Ciel","Griffe Acérée","Chant d'Écho","Pelage de Bise","Queue de Bruyère","Givre de Faucon","Pelage de Fougère","Griffe d'Épine","Cœur Clair","Pelage de Cendre","Pelage de Poussière","Longue Queue","Tempête Blanche","Cœur de Lion","Queue Rouge","Queue de Rose","Vent Courseur","Pelage de Souris","Bassin de Lierre","Feuille de Houx","Plume de Geai","Flamme de Lion","Vol de Colombe","Rouille","Smudge","Bounce","Hattie","Jake","Millie","Purdy","Sasha","Bella","Cody","Henry","Princesse","Orge","Lame","Grit","Tanaisie","Patch"];
 function generateName(role){
   if(role==="Solitaire"){
-    var lonerPool=["Soleil","Rayure","Patch","Bounce","Smudge","Hattie","Jake","Fumée","Patte de Corbeau","Orge","Purdy","Corbeau","Queue de Flamme","Bâton","Corneille","Faucon","Hibou","Moineau","Geai","Roitelet","Rougegorge","Galet","Pierre"];
-    return lonerPool[Math.floor(Math.random()*lonerPool.length)];
+    var lonerPool=["Galet","Fenouil","Saumure","Mélèze","Genévrier","Crécerelle","Mauve","Ortie","Poivre","Zibeline","Chardon","Vesper","Achillée","Freux","Mèche","Safran","Suif","Brochet","Marne","Brèche","Tarn","Goulet","Herse","Laîche"];
+    var pick=lonerPool[Math.floor(Math.random()*lonerPool.length)];
+    for(var t=0;t<8&&canonNames.indexOf(pick)!==-1;t++){
+      pick=lonerPool[Math.floor(Math.random()*lonerPool.length)];
+    }
+    return pick;
   }
   var pool=(role && roleSuffixes[role])?roleSuffixes[role]:suffixes;
-  return prefixes[Math.floor(Math.random()*prefixes.length)]+pool[Math.floor(Math.random()*pool.length)];
+  var n="";
+  for(var t=0;t<12;t++){
+    n=prefixes[Math.floor(Math.random()*prefixes.length)]+pool[Math.floor(Math.random()*pool.length)];
+    if(canonNames.indexOf(n)===-1){break;}
+  }
+  return n;
 }
 
 function randomAppearance(idx){
