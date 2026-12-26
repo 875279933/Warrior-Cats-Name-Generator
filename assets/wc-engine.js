@@ -355,6 +355,244 @@
     return { name: parts.name, parts: parts, issues: issues, ok: ok, valid: issues.length === 0 };
   }
 
+  /* ---------- litter: siblings that share one naming theme ---------- */
+  /* Each theme lists prefixes that already exist in the pool, so a litter is
+     always a set of valid kit names drawn from one corner of the natural world
+     (trees, frost, birds, embers ...), the way littermates are named in the books. */
+  var THEMES = [
+    { t: "woodland plants", p: ["Fern", "Bramble", "Thistle", "Nettle", "Ivy", "Moss", "Sorrel"] },
+    { t: "trees of the forest", p: ["Oak", "Birch", "Pine", "Cedar", "Maple", "Willow", "Hazel"] },
+    { t: "frost and snow", p: ["Frost", "Snow", "Ice", "Hail", "Mist", "Dew"] },
+    { t: "fire and embers", p: ["Fire", "Ember", "Flame", "Blaze", "Spark", "Cinder"] },
+    { t: "rivers and reeds", p: ["Reed", "Rush", "Sedge", "Ripple", "Brook", "Stream"] },
+    { t: "birds of the air", p: ["Robin", "Wren", "Jay", "Finch", "Sparrow", "Raven"] },
+    { t: "dusk and shadow", p: ["Dusk", "Night", "Shadow", "Shade", "Dark", "Crow"] },
+    { t: "meadow flowers", p: ["Daisy", "Poppy", "Marigold", "Clover", "Lily", "Iris"] },
+    { t: "moor and heather", p: ["Heather", "Gorse", "Hare", "Rabbit", "Moor", "Breeze"] },
+    { t: "small prey", p: ["Mouse", "Vole", "Shrew", "Mole", "Beetle", "Cricket"] },
+    { t: "sky and weather", p: ["Cloud", "Storm", "Wind", "Rain", "Gust", "Mist"] },
+    { t: "autumn harvest", p: ["Acorn", "Bark", "Nutmeg", "Russet", "Tawny", "Amber"] },
+    { t: "fierce predators", p: ["Tiger", "Lion", "Badger", "Fox", "Adder", "Viper"] }
+  ];
+
+  var BY_WORD = {};
+  PREFIXES.forEach(function (x) {
+    var k = lower(x.p);
+    (BY_WORD[k] = BY_WORD[k] || []).push(x);
+  });
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function preAllowed(x, o) {
+    if (o.clan && o.clan !== "Any" && x.c !== o.clan && x.c !== "*") { return false; }
+    if (o.gender === "tom" && x.g === "F") { return false; }
+    if (o.gender === "shecat" && x.g === "M") { return false; }
+    if (o.coat && o.coat !== "any" && x.k !== o.coat) { return false; }
+    return true;
+  }
+
+  function kitCard(pre, clan, themeLabel, o, oo) {
+    return {
+      name: pre.p + "kit",
+      prefix: pre.p,
+      suffix: "kit",
+      prefixMeaning: pre.m,
+      suffixMeaning: rankNote("kit"),
+      rank: "kit",
+      rankLabel: D.ranks.kit.label,
+      clan: clan,
+      gender: genderFor(pre, o),
+      pelt: peltFor(pre, oo),
+      meaning: pre.m + " + " + rankNote("kit"),
+      lifecycle: lifecycle(pre.p, pick(POOLS.w).s),
+      note: D.ranks.kit.note,
+      canon: false,
+      theme: themeLabel
+    };
+  }
+
+  function litter(o) {
+    o = o || {};
+    var size = Math.max(2, Math.min(6, parseInt(o.size, 10) || 3));
+    /* strict first; a coat or gender filter is relaxed only when no litter can
+       be filled under it, so one clan and one theme still hold for every cat */
+    var passes = [
+      { coat: o.coat, gender: o.gender },
+      { coat: o.coat, gender: "any" },
+      { coat: "any", gender: o.gender },
+      { coat: "any", gender: "any" }
+    ];
+    for (var pi = 0; pi < passes.length; pi++) {
+      var base = {};
+      for (var key in o) { if (Object.prototype.hasOwnProperty.call(o, key)) { base[key] = o[key]; } }
+      base.coat = passes[pi].coat;
+      base.gender = passes[pi].gender;
+      var clanList = (o.clan && o.clan !== "Any") ? [o.clan] : shuffle(CLANS.slice());
+      for (var c = 0; c < clanList.length; c++) {
+        var clan = clanList[c];
+        var oo = {};
+        for (var k2 in base) { if (Object.prototype.hasOwnProperty.call(base, k2)) { oo[k2] = base[k2]; } }
+        oo.clan = clan;
+        var themes = shuffle(THEMES.slice());
+        for (var t = 0; t < themes.length; t++) {
+          var theme = themes[t];
+          var words = shuffle(theme.p.slice());
+          var chosen = [], used = {};
+          for (var i = 0; i < words.length && chosen.length < size; i++) {
+            if (used[lower(words[i])]) { continue; }
+            var entries = BY_WORD[lower(words[i])] || [];
+            var hit = null;
+            for (var j = 0; j < entries.length; j++) {
+              if (preAllowed(entries[j], oo)) { hit = entries[j]; break; }
+            }
+            if (!hit || isCanon(hit.p + "kit")) { continue; }
+            used[lower(hit.p)] = 1;
+            chosen.push(hit);
+          }
+          if (chosen.length === size) {
+            return chosen.map(function (pre) { return kitCard(pre, clan, theme.t, o, oo); });
+          }
+        }
+        /* coat-coloured littermates: when no named theme holds enough words of the
+           chosen coat, build the litter from the coat itself (Frost/Snow/Cloud kits) */
+        if (oo.coat && oo.coat !== "any") {
+          var coatPool = [], seen = {};
+          shuffle(PREFIXES.slice()).forEach(function (x) {
+            if (coatPool.length >= size) { return; }
+            var w = lower(x.p);
+            if (seen[w] || isCanon(x.p + "kit")) { return; }
+            if (!preAllowed(x, oo)) { return; }
+            seen[w] = 1;
+            coatPool.push(x);
+          });
+          if (coatPool.length === size) {
+            var coatName = ({ gold: "golden", blue: "blue-grey" }[oo.coat] || oo.coat) + " coats";
+            return coatPool.map(function (pre) { return kitCard(pre, clan, coatName, o, oo); });
+          }
+        }
+      }
+    }
+    return generate({ rank: "kit", count: size, clan: o.clan, gender: o.gender, coat: o.coat });
+  }
+
+  /* ---------- bio: turn a name into a usable character description ---------- */
+  var EYES = ["amber", "green", "blue", "yellow", "hazel", "copper", "pale blue"];
+  var MARKS = ["a torn ear", "a white chest", "darker stripes along the back", "a pale muzzle",
+    "a bushy tail", "one white paw", "a scar across the shoulder", "bright white whiskers",
+    "a notch in the ear", "a pale patch over one eye"];
+  var TRAITS = [["patient", "observant"], ["fierce", "loyal"], ["curious", "restless"],
+    ["quiet", "clever"], ["gentle", "stubborn"], ["bold", "protective"],
+    ["sharp-tongued", "loyal"], ["steady", "practical"], ["warm", "quick-witted"]];
+  var WEAKNESSES = ["too quick to trust", "stubborn once decided", "easily rattled by loud noise",
+    "slow to forgive", "too proud to ask for help", "too curious to stay out of trouble",
+    "impatient with ceremony", "quiet when a word is needed"];
+  var SKILLS = {
+    med: ["knows every herb on the territory", "stays calm around blood and panic", "can quiet a frightened kit",
+      "reads a fever before the cat shows it"],
+    young: ["already sneaks out of the nursery", "learns faster than any denmate", "copies the warriors on patrol",
+      "asks more questions than anyone can answer"],
+    warrior: ["reads the wind before a hunt", "swims like an otter", "climbs better than any cat in camp",
+      "never loses a trail", "keeps calm when others panic", "fights best beside a partner"]
+  };
+  var HOOKS = ["was the only survivor of a greenleaf storm", "has never told anyone what they saw at the border",
+    "once healed a rogue instead of chasing it off", "was found as a kit and raised by a queen from another Clan",
+    "carries a sparrow feather from the first catch", "used to live with Twolegs before joining the Clan",
+    "was apprentice to a cat the whole Clan still argues about", "keeps a secret that could split the Clan in two"];
+  function article(w) { return /^[aeiou]/i.test(String(w)) ? "an " : "a "; }
+  var PELT_DESC = {
+    ginger: "ginger tabby", black: "black", white: "white", grey: "grey tabby", brown: "brown tabby",
+    cream: "cream", golden: "golden tabby", "blue-grey": "blue-grey", silver: "silver tabby", "moss-green": "moss-green"
+  };
+
+  function bio(o) {
+    o = o || {};
+    var rank = o.rank && o.rank !== "any" && D.ranks[o.rank] ? o.rank : "warrior";
+    var rankDef = D.ranks[rank];
+    var r = null;
+    var typed = String(o.name || "").trim();
+
+    if (typed) {
+      var parts = splitName(typed);
+      var nm = cap(typed);
+      r = {
+        name: nm,
+        prefix: parts.prefix || nm,
+        suffix: parts.suffix || "",
+        prefixMeaning: parts.prefixMeaning || "",
+        suffixMeaning: parts.suffixMeaning || "",
+        rank: rank,
+        rankLabel: rankDef.label,
+        clan: (rank === "loner" || rank === "kittypet") ? rankDef.label.replace(" / Rogue", "")
+          : (o.clan && o.clan !== "Any" ? o.clan : pick(CLANS)),
+        gender: o.gender === "tom" ? "tom" : (o.gender === "shecat" ? "she-cat" : (Math.random() < 0.5 ? "tom" : "she-cat")),
+        pelt: peltFor({ k: "" }, o),
+        note: rankDef.note
+      };
+    } else {
+      var made = generate({ rank: rank, clan: o.clan || "Any", gender: o.gender || "any",
+        coat: o.coat || "any", tone: o.tone || "any", count: 1 });
+      r = made[0];
+    }
+
+    var peltKey = r.pelt || peltFor({ k: "" }, o);
+    var pelt = PELT_DESC[peltKey] || peltKey;
+    var eyes = pick(EYES);
+    var mark = pick(MARKS);
+    var trait = pick(TRAITS);
+    var weakness = pick(WEAKNESSES);
+    var skillPool = rank === "medicine" ? SKILLS.med : ((rank === "kit" || rank === "apprentice" || rank === "queen") ? SKILLS.young : SKILLS.warrior);
+    var skill = pick(skillPool);
+    var hook = pick(HOOKS);
+    var pronoun = r.gender === "she-cat" ? "she" : "he";
+    var rankLower = rankDef.label.toLowerCase();
+    var outside = r.clan === "Loner" || r.clan === "Kittypet";
+    var group = outside ? r.clan : (r.clan + " " + rankLower);
+    var meaningTxt = r.suffix
+      ? "Prefix " + r.prefix + " (" + r.prefixMeaning + ") + suffix -" + r.suffix + " (" + r.suffixMeaning + ")."
+      : (r.prefixMeaning || "A single-word name, the kind loners and kittypets carry.");
+
+    var wcue = r.name + " \u00b7 " + group + " \u00b7 " + pelt + " \u00b7 " + eyes + " eyes \u00b7 " +
+      trait[0] + ", " + trait[1] + " \u00b7 Open to RP";
+
+    var where = outside ? " outside the Clans" : " of " + r.clan;
+    var allegiance = r.name + " is a " + pelt + " " + r.gender + " with " + eyes + " eyes and " + mark + ". " +
+      cap(pronoun) + " lives as " + article(rankLower) + rankLower + where + ", " + trait[0] + " and " + trait[1] +
+      ", though " + pronoun + " is " + weakness + ".";
+
+    var full = [
+      r.name + " \u2014 " + group + " (" + r.gender + ")",
+      "Appearance: " + cap(pelt) + ", " + eyes + " eyes, " + mark + ".",
+      "Personality: " + cap(trait[0]) + " and " + trait[1] + "; " + pronoun + " is " + weakness + ".",
+      "Strength: " + cap(skill) + ".",
+      "Backstory hook: " + cap(hook) + ".",
+      "Name meaning: " + meaningTxt
+    ].join("\n");
+
+    var rp = [
+      "NAME: " + r.name,
+      "CLAN: " + (outside ? r.clan : r.clan),
+      "RANK: " + rankDef.label,
+      "GENDER: " + cap(r.gender),
+      "PELT: " + cap(pelt) + ", " + eyes + " eyes, " + mark,
+      "PERSONALITY: " + cap(trait[0]) + ", " + trait[1],
+      "STRENGTH: " + cap(skill),
+      "WEAKNESS: " + cap(pronoun) + " is " + weakness,
+      "RP HOOK: " + cap(hook),
+      "NAME MEANING: " + meaningTxt
+    ].join("\n");
+
+    return {
+      name: r.name, pelt: pelt, eyes: eyes, r: r,
+      formats: { wcue: wcue, allegiance: allegiance, full: full, rp: rp }
+    };
+  }
+
   /* ---------- export ---------- */
   function formatShort(r) { return r.name; }
   function formatFull(r) {
@@ -381,6 +619,8 @@
     SUFFIXES: SUFFIXES,
     POOLS: POOLS,
     generate: generate,
+    litter: litter,
+    bio: bio,
     check: check,
     splitName: splitName,
     isCanon: isCanon,
