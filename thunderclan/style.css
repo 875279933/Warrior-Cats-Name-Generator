@@ -1,4 +1,4 @@
-﻿/* Merged CSS for thunderclan - extracted from 35 HTML files */
+/* Merged CSS for thunderclan - extracted from 35 HTML files */
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#f9f3e7;font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#2c241a;padding:1.5rem 1rem}
 .container{max-width:1200px;margin:0 auto;background:#fffef7;border-radius:1.5rem;box-shadow:0 16px 30px -10px rgba(0,0,0,.08);overflow:hidden}
@@ -32,7 +32,7 @@ footer a:hover{text-decoration:underline}
 .hero-title{font-size:1.1rem;color:#f7d98c;margin-bottom:.5rem}
 .hero-clan{font-size:.9rem;color:#e9e2d4}
 .traits-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.8rem;margin-top:.8rem}
-.trait-tag{background:#2c3e2f;color:#f7d98c;padding:.5rem .8rem;border-radius:.7rem;text-center;text-align:center;font-size:.85rem}
+.trait-tag{background:#2c3e2f;color:#f7d98c;padding:.5rem .8rem;border-radius:.7rem;text-align:center;font-size:.85rem}
 .family-tree{background:#fff;border:1px solid #e8dcc8;border-radius:1rem;padding:1rem;margin-top:.8rem}
 .family-member{display:inline-block;margin:.3rem .5rem;padding:.3rem .7rem;background:#fef9f0;border-radius:.5rem;font-size:.85rem}
 .shipping-tag{display:inline-block;margin:.3rem .5rem;padding:.4rem .8rem;background:#fff0f5;border:1px solid #ffb6c1;border-radius:.7rem;font-size:.85rem;color:#8b4513}
@@ -59,7 +59,7 @@ footer a:hover{text-decoration:underline}
 .leader-item{background:#fff;border:1px solid #e8dcc8;border-radius:1rem;padding:1rem;display:flex;align-items:center;gap:1rem}
 .leader-img{width:60px;height:60px;border-radius:50%;border:2px solid #e6b422;overflow:hidden;background:#2c3e2f;flex-shrink:0}
 .leader-img img{width:100%;height:100%;object-fit:cover}
-.leader-info h4{margin:0 0 .2rem;color:#2c3e2f}
+.leader-info h3,.leader-info h4{margin:0 0 .2rem;color:#2c3e2f}
 .leader-info p{margin:0;font-size:.85rem;color:#6b5344}
 .breadcrumb{font-size:.85rem;color:#e9e2d4;margin-top:.5rem}
 .breadcrumb a{color:#f7d98c;text-decoration:none}
@@ -72,3 +72,11 @@ table.tbl td b{color:#2c3e2f}
 nav.breadcrumb{font-size:.82rem;margin:.6rem 0 0;opacity:.9}
 nav.breadcrumb a{color:#f7d98c}
 nav.breadcrumb span{opacity:.85}
+
+.faq-item{margin:1rem 0;padding:1rem;background:#fff;border-radius:.75rem;border:1px solid #e8dcc8}
+.faq-item h4,.faq-item h3{color:#2c3e2f;margin-bottom:.3rem;border:0;padding:0}
+.faq-item h3{font-size:1.05rem;margin:.2rem 0 .4rem}
+.link-accent{color:#b45a35}
+.warrior-link{text-decoration:none;color:inherit}
+.header-sub{color:#e9e2d4;margin-top:.5rem;font-size:.9rem}
+.leader-info h3{font-size:1rem;margin:0 0 .2rem}

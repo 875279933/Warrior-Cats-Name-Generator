@@ -1,4 +1,4 @@
-﻿/* Merged CSS for windclan - extracted from 25 HTML files */
+/* Merged CSS for windclan - extracted from 25 HTML files */
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#f5f3eb;font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#2c2a1e;padding:1.5rem 1rem}
 .container{max-width:1200px;margin:0 auto;background:#fffef7;border-radius:1.5rem;box-shadow:0 16px 30px -10px rgba(0,0,0,.08);overflow:hidden}
@@ -60,13 +60,13 @@ footer a:hover{text-decoration:underline}
 .leader-item{background:#fff;border:1px solid #e8dcc8;border-radius:1rem;padding:1rem;display:flex;align-items:center;gap:1rem}
 .leader-img{width:60px;height:60px;border-radius:50%;border:2px solid #e6b422;overflow:hidden;background:#2c3e2f;flex-shrink:0}
 .leader-img img{width:100%;height:100%;object-fit:cover}
-.leader-info h4{margin:0 0 .2rem;color:#2c3e2f}
+.leader-info h3,.leader-info h4{margin:0 0 .2rem;color:#2c3e2f}
 .leader-info p{margin:0;font-size:.85rem;color:#6b5344}
 .breadcrumb{font-size:.85rem;color:#e9e2d4;margin-top:.5rem}
 .breadcrumb a{color:#f7d98c;text-decoration:none}
 .breadcrumb a:hover{text-decoration:underline}
 .faq-item{margin:1rem 0;padding:1rem;background:#fff;border-radius:.75rem;border:1px solid #e8dcc8}
-.faq-item h4{color:#2c3e2f;margin-bottom:.3rem}
+.faq-item h4,.faq-item h3{color:#2c3e2f;margin-bottom:.3rem;border:0;padding:0;font-size:1.05rem}
 .link-accent{color:#b45a35}
 .warrior-link{text-decoration:none;color:inherit}
 .header-sub{color:#e9e2d4;margin-top:.5rem;font-size:.9rem}
@@ -78,3 +78,4 @@ table.tbl td b{color:#2c3e2f}
 nav.breadcrumb{font-size:.82rem;margin:.6rem 0 0;opacity:.9}
 nav.breadcrumb a{color:#f7d98c}
 nav.breadcrumb span{opacity:.85}
+.leader-info h3{font-size:1rem;margin:0 0 .2rem}
