@@ -51,6 +51,136 @@
       "source": "/:clan-warrior-cats/:path*",
       "destination": "/:clan/:path*",
       "statusCode": 301
+    },
+    {
+      "source": "/thunderclan/graypillow-warrior-cats.html",
+      "destination": "/thunderclan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/thunderclan/clawtalon-warrior-cats.html",
+      "destination": "/thunderclan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/thunderclan/thornfrost-warrior-cats.html",
+      "destination": "/thunderclan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/thunderclan/beefern-warrior-cats.html",
+      "destination": "/thunderclan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/thunderclan/firepaw-warrior-cats.html",
+      "destination": "/thunderclan/fireheart-warrior-cats.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/thunderclan/tigerpaw-warrior-cats.html",
+      "destination": "/shadowclan/tigerstar-warrior-cats.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/windclan/runningwind-warrior-cats.html",
+      "destination": "/windclan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/windclan/eaglewing-warrior-cats.html",
+      "destination": "/windclan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/windclan/mudpool-warrior-cats.html",
+      "destination": "/windclan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/windclan/gorsefur-warrior-cats.html",
+      "destination": "/windclan/gorsestar-warrior-cats.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/skyclan/dewstar-warrior-cats.html",
+      "destination": "/skyclan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/skyclan/birchstar-warrior-cats.html",
+      "destination": "/skyclan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/skyclan/thornstar-warrior-cats.html",
+      "destination": "/skyclan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/skyclan/rainfur-warrior-cats.html",
+      "destination": "/skyclan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/skyclan/mintleaf-warrior-cats.html",
+      "destination": "/skyclan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/skyclan/stoneclaw-warrior-cats.html",
+      "destination": "/skyclan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/skyclan/dewlily-warrior-cats.html",
+      "destination": "/skyclan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/shadowclan/marshfoot-warrior-cats.html",
+      "destination": "/shadowclan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/shadowclan/grasswhisker-warrior-cats.html",
+      "destination": "/shadowclan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/shadowclan/stonefang-warrior-cats.html",
+      "destination": "/shadowclan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/shadowclan/stonestripe-warrior-cats.html",
+      "destination": "/shadowclan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/shadowclan/pinetail-warrior-cats.html",
+      "destination": "/shadowclan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/skyclan/hawkstar-warrior-cats.html",
+      "destination": "/skyclan/hawkwing-warrior-cats.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/shadowclan/firestar-warrior-cats.html",
+      "destination": "/thunderclan/fireheart-warrior-cats.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/shadowclan/blackfoot-warrior-cats.html",
+      "destination": "/shadowclan/blackstar-warrior-cats.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/skyclan/buzzardtail-warrior-cats.html",
+      "destination": "/skyclan/buzzardstar-warrior-cats.html",
+      "statusCode": 301
     }
   ]
 }
