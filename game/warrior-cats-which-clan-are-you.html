@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2c3e2f">
+<title>Which Warrior Cats Clan Are You? Free 8-Question Clan Quiz</title>
+<meta name="description" content="Take the free Warrior Cats clan quiz: eight questions match you to ThunderClan, ShadowClan, RiverClan, WindClan or SkyClan, with a runner-up Clan and your Clan's traits.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://warriorcatsnamegenerator.net/game/warrior-cats-which-clan-are-you.html">
+<link rel="alternate" hreflang="en" href="https://warriorcatsnamegenerator.net/game/warrior-cats-which-clan-are-you.html">
+<link rel="alternate" hreflang="x-default" href="https://warriorcatsnamegenerator.net/game/warrior-cats-which-clan-are-you.html">
+<link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+<meta property="og:title" content="Which Warrior Cats Clan Are You? Free 8-Question Clan Quiz">
+<meta property="og:description" content="Eight quick questions sort you into ThunderClan, ShadowClan, RiverClan, WindClan or SkyClan, and name your runner-up Clan.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://warriorcatsnamegenerator.net/game/warrior-cats-which-clan-are-you.html">
+<meta property="og:image" content="https://warriorcatsnamegenerator.net/images/Leafstar.jpg">
+<meta property="og:image:alt" content="Leafstar, leader of SkyClan - one of the five possible results">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Which Warrior Cats Clan Are You? Free 8-Question Clan Quiz">
+<meta name="twitter:description" content="Eight questions, five Clans, one answer. Find your Clan and your runner-up.">
+<meta name="twitter:image" content="https://warriorcatsnamegenerator.net/images/Leafstar.jpg">
+<link rel="stylesheet" href="../assets/wc-page.css">
+<style>
+.quiz-wrap{background:#fff;border:1px solid #f0e2d0;border-radius:1.2rem;padding:1.2rem 1.3rem;margin:1rem 0 1.4rem;box-shadow:0 8px 16px rgba(0,0,0,.04)}
+.quiz-progress{font-size:.78rem;text-transform:uppercase;letter-spacing:.6px;color:#8b7355;margin-bottom:.4rem}
+.quiz-q{font-size:1.08rem;font-weight:700;color:#2c3e2f;margin:.1rem 0 .9rem;line-height:1.4}
+.quiz-opts{display:grid;gap:.55rem}
+.quiz-opt{width:100%;text-align:left;background:#faf5ea;border:1px solid #ecdcbf;border-radius:.85rem;padding:.75rem .95rem;font:inherit;font-size:.93rem;color:#3d2b1f;cursor:pointer;line-height:1.45;transition:background .15s,border-color .15s}
+.quiz-opt:hover{background:#f3e7d3;border-color:#e6b422}
+.quiz-opt.picked{background:#2c3e2f;color:#f7d98c;border-color:#2c3e2f}
+.quiz-nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.9rem;flex-wrap:wrap}
+.quiz-btn{background:#2c3e2f;color:#f7d98c;border:none;border-radius:.7rem;padding:.6rem 1.2rem;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+.quiz-btn.ghost{background:#fff;color:#5a3e2b;border:1px solid #e6d6be}
+.quiz-btn:hover{opacity:.92}
+.quiz-result{display:none}
+.quiz-result.show{display:block}
+.result-card{border-radius:1.1rem;padding:1.3rem 1.4rem;color:#fff;border-left:8px solid #e6b422}
+.result-card.r-thunder{background:linear-gradient(135deg,#6b5420,#2c3e2f)}
+.result-card.r-shadow{background:linear-gradient(135deg,#4a2c2f,#1d1418)}
+.result-card.r-river{background:linear-gradient(135deg,#2f4a63,#1b2b3d)}
+.result-card.r-wind{background:linear-gradient(135deg,#5d6b33,#2f3a1c)}
+.result-card.r-sky{background:linear-gradient(135deg,#45607c,#22303f)}
+.result-kicker{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.result-name{font-size:1.7rem;font-weight:700;line-height:1.2;margin:.2rem 0 .3rem;color:#fff}
+.result-tag{font-size:.95rem;opacity:.95;margin:0}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem;margin:1.1rem 0}
+.result-box{background:#faf5ea;border:1px solid #f0e2d0;border-radius:.9rem;padding:.85rem 1rem}
+.result-box h4{margin:0 0 .3rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.6px;color:#8b7355}
+.result-box p{margin:0;font-size:.9rem}
+.result-box ul{margin:.2rem 0 0;padding-left:1.1rem}
+.result-box li{font-size:.9rem;margin:.15rem 0}
+.qa-block{background:#faf5ea;border-left:4px solid #e6b422;border-radius:.6rem;padding:.8rem 1rem;margin:.8rem 0;font-size:.9rem}
+.qa-block strong{color:#2c3e2f}
+.clan-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.9rem;margin:.9rem 0 1.2rem}
+.clan-mini-card{background:#fff;border:1px solid #f0e2d0;border-radius:1rem;padding:1rem 1.05rem}
+.clan-mini-card h3{margin:0 0 .35rem;font-size:1rem;color:#2c3e2f;display:flex;align-items:center;gap:.5rem}
+.clan-dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.d-thunder{background:#e6b422}.d-shadow{background:#4a2c2f}.d-river{background:#3a5a7c}.d-wind{background:#6b7c3a}.d-sky{background:#5a7a9a}
+.clan-mini-card p{margin:0;font-size:.88rem;color:#5a4a3a}
+.clan-mini-card a{font-size:.85rem;font-weight:600}
+@media(max-width:600px){.result-name{font-size:1.4rem}.quiz-wrap{padding:1rem}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Quiz","name":"Which Warrior Cats Clan Are You?","description":"An eight-question quiz that matches you to one of the five Warrior Cats Clans: ThunderClan, ShadowClan, RiverClan, WindClan or SkyClan.","url":"https://warriorcatsnamegenerator.net/game/warrior-cats-which-clan-are-you.html","educationalAlignment":{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Warrior Cats"},"about":[{"@type":"Thing","name":"ThunderClan"},{"@type":"Thing","name":"ShadowClan"},{"@type":"Thing","name":"RiverClan"},{"@type":"Thing","name":"WindClan"},{"@type":"Thing","name":"SkyClan"}],"inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://warriorcatsnamegenerator.net/"},{"@type":"ListItem","position":2,"name":"Warrior Cats Games","item":"https://warriorcatsnamegenerator.net/game/"},{"@type":"ListItem","position":3,"name":"Which Clan Are You Quiz","item":"https://warriorcatsnamegenerator.net/game/warrior-cats-which-clan-are-you.html"}]}]}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2752790357159920"
+     crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does the Warrior Cats Clan quiz do?", "acceptedAnswer": {"@type": "Answer", "text": "It asks eight questions about how you handle territory, strangers, conflict, plans, leadership and spare time, then scores each answer against ThunderClan, ShadowClan, RiverClan, WindClan and SkyClan to give you one Clan and a runner-up."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "About ninety seconds. There are eight questions with four answers each, and you can go back to change an answer before you finish."}}, {"@type": "Question", "name": "Is the Clan quiz free and safe?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs entirely in your browser, is free, needs no account and sends no answers anywhere. Nothing you click is stored."}}, {"@type": "Question", "name": "What if I get SkyClan?", "acceptedAnswer": {"@type": "Answer", "text": "SkyClan is a real Clan in the books, not a tie-breaker. It was driven out of the forest after the Twolegs destroyed its territory and was later rebuilt by Firestar, so it suits readers who value fairness, adaptability and second chances."}}, {"@type": "Question", "name": "Do I need to have read the books?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every question is about your own instincts rather than remembering plot details, so new readers get the same result as long-time fans."}}, {"@type": "Question", "name": "Can I retake it to get a different Clan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press Start over to reset the quiz, or go back and change a single answer. On a tie the Clan you picked more often as a two-point answer wins."}}]}
+</script>
+</head>
+<body>
+<a href="#quiz" class="skip-link">Skip to the quiz</a>
+<div class="container">
+<header>
+<nav class="site-nav" aria-label="Site navigation">
+<div class="nav-row">
+<span class="nav-label">Generators</span>
+<a href="../">Name Generator</a>
+<a href="../name/">All generators</a>
+<a href="../name/warrior-cats-name-checker.html">Name checker</a>
+<a href="../clan/">Clan names</a>
+<a href="../family/">Family tree</a>
+<a href="./">Games</a>
+<a href="warrior-cats-which-clan-are-you.html" class="current">Which Clan?</a>
+</div></nav>
+<h1>Which Warrior Cats Clan Are You?<span class="subtitle">Eight questions, five Clans, one answer - plus the Clan that came second.</span></h1>
+<div class="breadcrumb"><a href="../">Home</a> <span>&rsaquo;</span> <a href="./">Games</a> <span>&rsaquo;</span> <span aria-current="page">Which Clan Are You</span></div>
+</header>
+<main>
+
+<div class="content-card">
+<p>ThunderClan, ShadowClan, RiverClan, WindClan or SkyClan? This quiz reads how you handle territory, strangers, a fight and a plan, then scores every answer against the five Clans from Erin Hunter's books. It takes about ninety seconds and nothing is saved or sent anywhere.</p>
+<p>You get one Clan, a runner-up, the traits that pushed you there, the canon cats most like you, and the guide page for your new Clan.</p>
+</div>
+
+<div class="quiz-wrap" id="quiz">
+<div id="quizStage">
+<div class="quiz-progress" id="quizProgress">Question 1 of 8</div>
+<div class="quiz-q" id="quizQuestion"></div>
+<div class="quiz-opts" id="quizOpts"></div>
+<div class="quiz-nav">
+<button type="button" class="quiz-btn ghost" id="quizBack" disabled>Back</button>
+<button type="button" class="quiz-btn ghost" id="quizRestart">Start over</button>
+</div>
+</div>
+<div class="quiz-result" id="quizResult" aria-live="polite"></div>
+</div>
+
+<h2>How the scoring works</h2>
+<p>Each answer gives two points to the Clan it fits best and one point to a neighbouring instinct, so a single question can never decide your result on its own. After eight questions the highest score wins. When two Clans tie, the one that showed up more often as your two-point pick takes it, and the other becomes your runner-up.</p>
+<div class="qa-block"><strong>Why a runner-up?</strong> Most readers land between two Clans - a ShadowClan planner who fights like a ThunderClan cat, or a WindClan runner with RiverClan patience. Showing both explains your result better than a single label.</div>
+
+<h2>The five Clans at a glance</h2>
+<div class="clan-mini">
+<div class="clan-mini-card">
+<h3><span class="clan-dot d-thunder"></span>ThunderClan</h3>
+<p>Forest cats who put the warrior code first. Loyal, protective, quick to defend what is theirs and slower to forgive. Think Firestar, Squirrelstar, Lionblaze.</p>
+<p><a href="../thunderclan/">Read the ThunderClan guide</a></p>
+</div>
+<div class="clan-mini-card">
+<h3><span class="clan-dot d-shadow"></span>ShadowClan</h3>
+<p>Night hunters, proud and political. They value strength, secrecy and results over being liked. Think Tigerstar, Blackstar, Tawnypelt.</p>
+<p><a href="../shadowclan/">Read the ShadowClan guide</a></p>
+</div>
+<div class="clan-mini-card">
+<h3><span class="clan-dot d-river"></span>RiverClan</h3>
+<p>Calm, well-fed and hard to rattle. They swim, they keep their own counsel, and they read people better than they let on. Think Mistystar, Crookedstar, Silverstream.</p>
+<p><a href="../riverclan/">Read the RiverClan guide</a></p>
+</div>
+<div class="clan-mini-card">
+<h3><span class="clan-dot d-wind"></span>WindClan</h3>
+<p>Moor runners with sharp tongues and short tempers. Fast, proud, independent, and never happier than under open sky. Think Onestar, Crowfeather, Heathertail.</p>
+<p><a href="../windclan/">Read the WindClan guide</a></p>
+</div>
+<div class="clan-mini-card">
+<h3><span class="clan-dot d-sky"></span>SkyClan</h3>
+<p>Climbers and outsiders who know that a Clan is a choice, not a birthright. Adaptable, stubbornly fair, and fond of kittypets. Think Leafstar, Cloudstar, Hawkwing.</p>
+<p><a href="../skyclan/">Read the SkyClan guide</a></p>
+</div>
+</div>
+
+<h2>What this quiz is not</h2>
+<p>It is not a canon test. Knowing every book will not change your score, and neither will skimming the first arc. It also will not tell you which book cat you resemble most - for that, try the <a href="warrior-cats-quiz-what-cat-are-you.html">What Cat Are You quiz</a>, which matches your habits to eight specific characters instead of five Clans.</p>
+<p>If you want to build a character who fits your result, the <a href="warrior-cats-create-a-cat.html">Create a Cat game</a> lets you set Clan, rank, coat and eyes and save a card, and the <a href="../name/">name generator</a> will give you a name that is not already taken by a book cat.</p>
+
+<h2>Who this quiz is for</h2>
+<ul>
+<li>Readers who have finished an arc and want to argue with their friends about who belongs where.</li>
+<li>New fans who only know the Clans by name and want a quick feel for each one.</li>
+<li>Fanfic and roleplay writers picking a Clan for an original character.</li>
+<li>Roblox Warriors players filling out a WCUE profile.</li>
+</ul>
+
+<div class="internal-links">
+<a href="warrior-cats-quiz-what-cat-are-you.html">What Cat Are You quiz</a>
+<a href="warrior-cats-create-a-cat.html">Create a Cat</a>
+<a href="warrior-cats-stickers.html">Stickers</a>
+<a href="warrior-cats-scratch-games.html">Scratch games</a>
+<a href="../family/">Family tree</a>
+<a href="../">Name generator</a>
+</div>
+
+<h2>Questions about the Clan quiz</h2>
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="true" aria-controls="cq1"><span>What does the Warrior Cats Clan quiz do?</span><span class="faq-icon">&#8722;</span></button>
+<div class="faq-answer" id="cq1" style="display:block">
+<p>It asks eight questions about how you handle territory, strangers, conflict, plans, leadership and spare time, then scores each answer against ThunderClan, ShadowClan, RiverClan, WindClan and SkyClan to give you one Clan and a runner-up.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="cq2"><span>How long does it take?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="cq2" style="display:none">
+<p>About ninety seconds. There are eight questions with four answers each, and you can go back to change an answer before you finish.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="cq3"><span>Is the Clan quiz free and safe?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="cq3" style="display:none">
+<p>Yes. It runs entirely in your browser, is free, needs no account and sends no answers anywhere. Nothing you click is stored.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="cq4"><span>What if I get SkyClan?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="cq4" style="display:none">
+<p>SkyClan is a real Clan in the books, not a tie-breaker. It was driven out of the forest after the Twolegs destroyed its territory and was later rebuilt by Firestar, so it suits readers who value fairness, adaptability and second chances.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="cq5"><span>Do I need to have read the books?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="cq5" style="display:none">
+<p>No. Every question is about your own instincts rather than remembering plot details, so new readers get the same result as long-time fans.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="cq6"><span>Can I retake it to get a different Clan?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="cq6" style="display:none">
+<p>Yes. Press Start over to reset the quiz, or go back and change a single answer. On a tie the Clan you picked more often as a two-point answer wins.</p>
+</div>
+</div>
+</div>
+
+</main>
+<footer>
+<p>Warrior Cats Name Generator &mdash; a fan tool, not affiliated with Erin Hunter or HarperCollins.</p>
+<div class="lang-grid">
+<a href="../de/">Deutsch</a><a href="../fr/">Fran&ccedil;ais</a><a href="../it/">Italiano</a>
+<a href="../pt/">Portugu&ecirc;s</a><a href="../es/">Espa&ntilde;ol</a><a href="../ru/">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</a>
+</div>
+<p><a href="../">Home</a> &middot; <a href="../name/">All generators</a> &middot; <a href="../clan/">Clan names</a> &middot; <a href="./">Games</a> &middot; <a href="../family/">Family tree</a></p>
+<p><a href="../about.html">About</a> &middot; <a href="../contact.html">Contact</a> &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a> &middot; <a href="../cookies.html">Cookies</a> &middot; <a href="../disclaimer.html">Disclaimer</a></p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var CLANS = {
+    t:{key:"t",name:"ThunderClan",tag:"You are ThunderClan: loyalty first, and you mean it.",cls:"r-thunder",
+      desc:"You defend what is yours and you expect the same in return. Rules exist for a reason, and when they are broken you take it personally, even when the rule-breaker is someone you love. That is Firestar's whole story.",
+      traits:["Protective of your own","Rule-following until the rule is wrong","Stubborn in a fight","Brave by default"],
+      cats:["Firestar","Squirrelstar","Lionblaze","Ivypool"],guide:"../thunderclan/"},
+    s:{key:"s",name:"ShadowClan",tag:"You are ShadowClan: you win from the shadows, not the front row.",cls:"r-shadow",
+      desc:"You watch before you speak, you keep the useful information to yourself, and you value results over being popular. ShadowClan's best cats are not cruel, they are simply two moves ahead.",
+      traits:["Private and strategic","Confident to the point of pride","Reads a room fast","Comfortable alone"],
+      cats:["Tawnypelt","Blackstar","Tigerstar II","Shadowsight"],guide:"../shadowclan/"},
+    r:{key:"r",name:"RiverClan",tag:"You are RiverClan: calm water, deep current.",cls:"r-river",
+      desc:"You prefer steady to dramatic. You feed your people, you keep your own counsel, and you notice who is actually struggling before anyone else does. When you do move, you finish it.",
+      traits:["Calm under pressure","Patient","Fiercely loyal to a small circle","Adaptable"],
+      cats:["Mistystar","Crookedstar","Stormfur","Silverstream"],guide:"../riverclan/"},
+    w:{key:"w",name:"WindClan",tag:"You are WindClan: fast, proud and allergic to fences.",cls:"r-wind",
+      desc:"You think best while moving and you hate being told where to stand. You say the hard thing out loud and then regret the timing, and you would rather be free than comfortable.",
+      traits:["Restless","Honest to a fault","Independent","Quick to forgive, quicker to argue"],
+      cats:["Onestar","Crowfeather","Heathertail","Breezepelt"],guide:"../windclan/"},
+    k:{key:"k",name:"SkyClan",tag:"You are SkyClan: a Clan is a choice, not a birthright.",cls:"r-sky",
+      desc:"You did not get handed your identity, and you do not think anyone else should be. You judge cats by what they do, you climb out of corners other cats do not know exist, and you give people second chances that surprise them.",
+      traits:["Fair-minded","Adaptable","Stubborn about principles","Happy outside the group"],
+      cats:["Leafstar","Cloudstar","Hawkwing","Violetshine"],guide:"../skyclan/"}
+  };
+
+  var QS = [
+    {q:"Which place feels most like home?",
+     o:[{t:"Dense forest with thick undergrowth and old oaks",s:{t:2}},
+        {t:"Wide open moor, wind, and no cover at all",s:{w:2}},
+        {t:"A riverbank with stepping stones and reeds",s:{r:2}},
+        {t:"Dark pines, night air, and winding paths",s:{s:2,k:1}}]},
+    {q:"A stranger is found on your border. What do you do?",
+     o:[{t:"Confront them and call a patrol - the border is the border",s:{t:2,s:1}},
+        {t:"Watch from cover and decide once you understand them",s:{s:2}},
+        {t:"Feed them first, ask questions after",s:{r:2,k:1}},
+        {t:"Escort them out, no fuss, then report it",s:{w:2}},
+        {t:"Ask what they can do, and judge them on the answer",s:{k:2}}]},
+    {q:"Your Clan has a disagreement. How do you settle it?",
+     o:[{t:"Say it straight to the cat's face",s:{t:2,w:1}},
+        {t:"Work quietly on the cats whose minds matter",s:{s:2}},
+        {t:"Wait for everyone to calm down and fix it gently",s:{r:2}},
+        {t:"Walk out and come back when the heat has gone",s:{w:2}},
+        {t:"Make the case the Clans can agree with, then take a vote",s:{k:2}}]},
+    {q:"On a patrol, which job do you want?",
+     o:[{t:"Front line, first through the ferns",s:{t:2}},
+        {t:"The quiet flank, watching the others",s:{s:2,k:1}},
+        {t:"Hunting and fishing, keeping the Clan fed",s:{r:2}},
+        {t:"Finding the way and setting the pace",s:{w:2}},
+        {t:"Up a tree, spotting trouble before it lands",s:{k:2}}]},
+    {q:"A kittypet asks to join your Clan. Your gut says:",
+     o:[{t:"Welcome - help them earn the warrior name",s:{t:2,k:2}},
+        {t:"No. Why would we hand the Clan to a stranger?",s:{s:2,w:1}},
+        {t:"Fine, as long as they do their share",s:{r:2}},
+        {t:"They will not keep up, and I will not slow down",s:{w:2}}]},
+    {q:"What makes a Clan leader a good leader?",
+     o:[{t:"Keeping the code, even when it costs the Clan",s:{t:2}},
+        {t:"Making the hard call and carrying the blame",s:{s:2}},
+        {t:"Keeping everyone fed and the camp calm",s:{r:2}},
+        {t:"Protecting their freedom to do as they choose",s:{w:2}},
+        {t:"Giving every cat a fair hearing, outsider or not",s:{k:2}}]},
+    {q:"Free afternoon, nothing to do. Where are you?",
+     o:[{t:"Sharing tongues in the camp clearing",s:{t:2,r:1}},
+        {t:"Somewhere quiet, thinking",s:{s:2}},
+        {t:"In the water, or beside it",s:{r:2}},
+        {t:"Running the edge of the territory",s:{w:2}},
+        {t:"High up in a tree, alone",s:{k:2}}]},
+    {q:"What is the worst thing a Clan can do?",
+     o:[{t:"Break a promise to a Clanmate",s:{t:2}},
+        {t:"Show weakness where everyone can see",s:{s:2}},
+        {t:"Let its kits starve while it argues",s:{r:2}},
+        {t:"Lock its cats in and shrink their world",s:{w:2}},
+        {t:"Turn away cats that needed help",s:{k:2}}]}
+  ];
+
+  var idx = 0;
+  var picks = [];
+  var stage = document.getElementById("quizStage");
+  var resultBox = document.getElementById("quizResult");
+  var qEl = document.getElementById("quizQuestion");
+  var optEl = document.getElementById("quizOpts");
+  var progEl = document.getElementById("quizProgress");
+  var backBtn = document.getElementById("quizBack");
+  var resetBtn = document.getElementById("quizRestart");
+
+  function showQ(){
+    var q = QS[idx];
+    progEl.textContent = "Question " + (idx+1) + " of " + QS.length;
+    qEl.textContent = q.q;
+    optEl.innerHTML = "";
+    for(var i=0;i<q.o.length;i++){
+      (function(i){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "quiz-opt";
+        b.textContent = q.o[i].t;
+        if(picks[idx] === i) b.classList.add("picked");
+        b.addEventListener("click", function(){ choose(i); });
+        optEl.appendChild(b);
+      })(i);
+    }
+    backBtn.disabled = idx === 0;
+    stage.style.display = "block";
+    resultBox.classList.remove("show");
+    resultBox.innerHTML = "";
+  }
+
+  function choose(i){
+    picks[idx] = i;
+    if(idx < QS.length - 1){ idx++; showQ(); }
+    else { showResult(); }
+  }
+
+  function score(){
+    var pts = {t:0,s:0,r:0,w:0,k:0};
+    var top = {t:0,s:0,r:0,w:0,k:0};
+    for(var i=0;i<QS.length;i++){
+      var o = QS[i].o[picks[i]];
+      if(!o) continue;
+      for(var c in o.s){
+        pts[c] += o.s[c];
+        if(o.s[c] === 2) top[c]++;
+      }
+    }
+    var order = ["t","s","r","w","k"].sort(function(a,b){
+      if(pts[b] !== pts[a]) return pts[b] - pts[a];
+      if(top[b] !== top[a]) return top[b] - top[a];
+      return 0;
+    });
+    return {first:order[0], second:order[1], pts:pts};
+  }
+
+  function showResult(){
+    var r = score();
+    var win = CLANS[r.first], run = CLANS[r.second];
+    var h = "";
+    h += '<div class="result-card ' + win.cls + '">';
+    h += '<p class="result-kicker">Your Clan</p>';
+    h += '<p class="result-name">' + win.name + '</p>';
+    h += '<p class="result-tag">' + win.tag + '</p>';
+    h += '</div>';
+    h += '<p style="margin-top:1rem">' + win.desc + '</p>';
+    h += '<div class="result-grid">';
+    h += '<div class="result-box"><h4>Your traits</h4><ul>';
+    for(var i=0;i<win.traits.length;i++) h += '<li>' + win.traits[i] + '</li>';
+    h += '</ul></div>';
+    h += '<div class="result-box"><h4>Clanmates like you</h4><p>' + win.cats.join(", ") + '</p><p style="margin-top:.4rem"><a href="' + win.guide + '">Read the ' + win.name + ' guide</a></p></div>';
+    h += '<div class="result-box"><h4>Runner-up</h4><p><strong>' + run.name + '</strong></p><p>' + run.tag.replace(/^You are [^:]+: /, "") + '</p></div>';
+    h += '</div>';
+    h += '<p style="font-size:.86rem;color:#6b5344">Scores &mdash; ' + CLANS.t.name + ': ' + r.pts.t + ' &middot; ' + CLANS.s.name + ': ' + r.pts.s + ' &middot; ' + CLANS.r.name + ': ' + r.pts.r + ' &middot; ' + CLANS.w.name + ': ' + r.pts.w + ' &middot; ' + CLANS.k.name + ': ' + r.pts.k + '</p>';
+    h += '<div class="quiz-nav"><button type="button" class="quiz-btn" id="quizAgain">Take it again</button><button type="button" class="quiz-btn ghost" id="quizReview">Change an answer</button></div>';
+    h += '<p style="margin-top:.8rem;font-size:.88rem">Want a name for your new Clan cat? <a href="../">Run the name generator</a>, or build the character in <a href="warrior-cats-create-a-cat.html">Create a Cat</a>.</p>';
+    resultBox.innerHTML = h;
+    stage.style.display = "none";
+    resultBox.classList.add("show");
+    document.getElementById("quizAgain").addEventListener("click", reset);
+    document.getElementById("quizReview").addEventListener("click", function(){ idx = QS.length - 1; showQ(); });
+    resultBox.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+
+  function reset(){
+    idx = 0; picks = []; showQ();
+    document.querySelectorAll(".quiz-opt").forEach(function(b){ b.classList.remove("picked"); });
+    document.getElementById("quiz").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  backBtn.addEventListener("click", function(){ if(idx > 0){ idx--; showQ(); } });
+  resetBtn.addEventListener("click", reset);
+  showQ();
+
+  document.querySelectorAll(".faq-toggle").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var ans = document.getElementById(btn.getAttribute("aria-controls"));
+      var open = ans.style.display === "block";
+      ans.style.display = open ? "none" : "block";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      btn.querySelector(".faq-icon").textContent = open ? "+" : "\u2212";
+    });
+  });
+})();
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M9RQWWJM19"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M9RQWWJM19');
+</script>
+</body>
+</html>

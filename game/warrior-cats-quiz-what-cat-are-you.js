@@ -23,17 +23,20 @@ var CATS = {
   hawkfrost:{name:"Hawkfrost",clan:"RiverClan",emoji:"&#x1F985;",traits:["Charming","Ambitious","Sharp","Calculating"],
     bio:"Charming, sharp, and ambitious in a way that does not stay friendly. Hawkfrost is the dark mirror to every heroic choice, the kind of cat you respect and keep at the edge of your eye.",
     why:"You picked the strategic, watch-and-wait, take-the-right-moment answers more than the loud heroic ones. Hawkfrost is the cat who plans three moves ahead and respects the move, even when the move is not friendly."},
+  crowfeather:{name:"Crowfeather",clan:"WindClan",emoji:"&#x1F426;",traits:["Proud","Blunt","Fast","Guarded"],
+    bio:"Prickly on the outside and loyal to a fault on the inside. Crowfeather says the sharp thing first, runs before anyone can catch him, and would still cross a border for the two or three cats he actually trusts.",
+    why:"You picked the move-fast, say-it-plain, walk-alone answers. Crowfeather is the moor runner who snaps at the cats he loves and then shows up for them anyway, and your answers follow that same stubborn, fast-footed line."},
   blackstar:{name:"Blackstar",clan:"ShadowClan",emoji:"&#x1F988;",traits:["Stoic","Stern","Loyal","Heavy crown"],
     bio:"Stoic, a little grim, and the cat every other leader watches when things get political. Blackstar carries the weight of ShadowClan the way a thick pine carries snow.",
     why:"Your answers carried a quiet weight: stern, stoic, slow-to-act, big-picture. That is Blackstar's whole job. The page is reading you as the cat who would rather be right and alone than loud and surrounded."}
 };
 
 var SCORE_MAP = {
-  "1":{a:["bramblestar","firestar","squirrelflight"],b:["hawkfrost","blackstar"],c:["squirrelflight","leafstar","crookedstar"],d:["yellowfang","leafstar"]},
-  "2":{a:["firestar","squirrelflight"],b:["hawkfrost","blackstar","yellowfang"],c:["crookedstar","bramblestar","leafstar"],d:["squirrelflight","yellowfang"]},
-  "3":{a:["firestar","squirrelflight","bramblestar"],b:["hawkfrost","bramblestar","blackstar"],c:["squirrelflight","crookedstar","leafstar"],d:["hawkfrost","blackstar","yellowfang"]},
-  "4":{a:["firestar","bramblestar","blackstar"],b:["leafstar","squirrelflight","bramblestar"],c:["crookedstar","yellowfang","leafstar"],d:["hawkfrost","bramblestar","blackstar"]},
-  "5":{a:["bramblestar","leafstar","firestar"],b:["crookedstar","squirrelflight"],c:["hawkfrost","blackstar","yellowfang"],d:["blackstar","leafstar","crookedstar"]},
+  "1":{a:["bramblestar","firestar","squirrelflight"],b:["hawkfrost","blackstar"],c:["squirrelflight","leafstar","crookedstar"],d:["yellowfang","leafstar","crowfeather"]},
+  "2":{a:["firestar","squirrelflight","crowfeather"],b:["hawkfrost","blackstar","yellowfang"],c:["crookedstar","bramblestar","leafstar"],d:["squirrelflight","yellowfang"]},
+  "3":{a:["firestar","squirrelflight","bramblestar","crowfeather"],b:["hawkfrost","bramblestar","blackstar"],c:["squirrelflight","crookedstar","leafstar"],d:["hawkfrost","blackstar","yellowfang"]},
+  "4":{a:["firestar","bramblestar","blackstar","crowfeather"],b:["leafstar","squirrelflight","bramblestar"],c:["crookedstar","yellowfang","leafstar"],d:["hawkfrost","bramblestar","blackstar"]},
+  "5":{a:["bramblestar","leafstar","firestar"],b:["crookedstar","squirrelflight"],c:["hawkfrost","blackstar","yellowfang"],d:["crowfeather","blackstar","leafstar","crookedstar"]},
   "6":{a:["firestar","bramblestar","squirrelflight"],b:["crookedstar","leafstar","yellowfang"],c:["hawkfrost","blackstar","yellowfang"],d:["hawkfrost","bramblestar","squirrelflight"]},
   "7":{a:["firestar","bramblestar","squirrelflight"],b:["yellowfang","leafstar","crookedstar"],c:["squirrelflight","crookedstar","bramblestar"],d:["hawkfrost","blackstar"]}
 };

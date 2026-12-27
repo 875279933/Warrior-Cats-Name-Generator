@@ -6,10 +6,21 @@
   var furPalette=[{hex:"#C49A6C",name:"sandy brown"},{hex:"#8B5A2B",name:"warm chestnut"},{hex:"#A5673F",name:"russet"},{hex:"#D48C54",name:"golden amber"},{hex:"#B87333",name:"copper"},{hex:"#6F4A2E",name:"deep umber"},{hex:"#AC8E68",name:"fawn"},{hex:"#E3B87C",name:"pale honey"},{hex:"#5D4A2C",name:"rich earth"},{hex:"#AA7C4A",name:"tawny"},{hex:"#CC9966",name:"light bronze"},{hex:"#9C6B3E",name:"bark"},{hex:"#7C5C3A",name:"muddy brown"},{hex:"#3B2A1F",name:"dark shadow"},{hex:"#808080",name:"slate gray"},{hex:"#2E2E2E",name:"charcoal black"},{hex:"#F5F5F5",name:"snow white"},{hex:"#E5942B",name:"fiery ginger"},{hex:"#DAB07A",name:"soft cream"},{hex:"#A06A3B",name:"cinnamon"}];
   var eyePalette=[{hex:"#C9B45B",name:"golden amber"},{hex:"#6A9C78",name:"deep moss green"},{hex:"#4B7BA0",name:"icy blue"},{hex:"#D49B3B",name:"bright sun"},{hex:"#B87333",name:"copper"},{hex:"#5F8B6F",name:"forest green"},{hex:"#E6B422",name:"yellow blaze"},{hex:"#7F6E48",name:"hazel"},{hex:"#7A9C6E",name:"pale jade"}];
 
-  var state={clan:"ThunderClan",role:"Warrior",prefix:"Bramble",suffix:"claw",fur:"#8B5A2B",eyes:"#C9B45B",pattern:"striped",traits:[]};
+  var state={clan:"ThunderClan",role:"Warrior",prefix:"Amber",suffix:"fern",fur:"#8B5A2B",eyes:"#C9B45B",pattern:"striped",traits:[]};
+  /* Names that already belong to canon characters. The generator never rolls one of these. */
+  var CANON_NAMES={};
+  ["ashfoot","ashfur","ashpaw","birchfall","birchstar","brambleclaw","bramblepaw","cedarheart","cedarstar","clovertail","duskpaw","fernpaw","fernpelt","fernsong","frostfur","frostpaw","hawkfrost","hawkpaw","hawkstar","hawkwing","hazelpaw","hazeltail","hollyleaf","hollypaw","hollytuft","lichenfur","lionblaze","lionheart","lionpaw","mistcloud","mosspelt","otterheart","ottersplash","pinestar","pinetail","poppyfrost","rainfur","ravenpaw","reedclaw","reedpool","reedsong","reedwhisker","ripplepaw","ripplestar","rippletail","rowanstar","seedpaw","skystar","sorrelstripe","spiderpaw","spiderstar","stormfur","swiftstar","thistleclaw","thistlepaw","tigerclaw","tigerpaw","tigerstar","troutstar","trouttail","waspwhisker","willowbark","willowshine"].forEach(function(n){CANON_NAMES[n]=1});
+  function isCanonName(n){return !!CANON_NAMES[String(n||'').toLowerCase()]}
 
   function pick(a){return a[Math.floor(Math.random()*a.length)]}
   function cap(s){return s?s[0].toUpperCase()+s.slice(1):s}
+  function safePrefix(suffix){
+    for(var i=0;i<40;i++){
+      var p=pick(prefixes);
+      if(!isCanonName((p+suffix).toLowerCase()))return p;
+    }
+    return pick(prefixes);
+  }
   function suffixForRole(role){
     if(role==="Loner"){return ""}
     var key=role==="Medicine Cat"?"Medicine":role;
@@ -199,6 +210,11 @@
     var name=buildName();
     document.getElementById("catNameDisplay").textContent=name;
     document.getElementById("catClanDisplay").textContent="of "+state.clan;
+    var hint=document.getElementById("canonHint");
+    if(hint){
+      if(isCanonName(name)){hint.textContent="That name belongs to a canon character ("+name+"). Hit a dice or rename it - a real OC should not share a book cat's name.";hint.style.display="block"}
+      else{hint.textContent="";hint.style.display="none"}
+    }
     var badge=document.getElementById("roleBadge");
     badge.className="cat-role-badge "+roleKey();
     badge.textContent=state.role;
@@ -287,13 +303,17 @@
   document.getElementById("prefixInput").addEventListener("input",function(){state.prefix=this.value;updatePreview()});
   document.getElementById("suffixInput").addEventListener("input",function(){state.suffix=this.value;updatePreview()});
   document.getElementById("prefixDice").addEventListener("click",function(){
-    var p=pick(prefixes);
+    var curSuffix=(document.getElementById("suffixInput").value||"").trim().toLowerCase();
+    var p=pick(prefixes),tries=0;
+    while(isCanonName((p+curSuffix).toLowerCase()) && tries<40){p=pick(prefixes);tries++}
     document.getElementById("prefixInput").value=p;
     state.prefix=p;
     updatePreview();
   });
   document.getElementById("suffixDice").addEventListener("click",function(){
-    var s=state.role==="Loner"?"":suffixForRole(state.role);
+    var curPrefix=(document.getElementById("prefixInput").value||"").trim();
+    var s=state.role==="Loner"?"":suffixForRole(state.role),tries=0;
+    while(isCanonName((curPrefix+s).toLowerCase()) && tries<40 && state.role!=="Leader"){s=suffixForRole(state.role);tries++}
     document.getElementById("suffixInput").value=s;
     state.suffix=s;
     updatePreview();
@@ -312,8 +332,8 @@
     var rolePool=["Kit","Apprentice","Warrior","Warrior","Warrior","Medicine Cat","Queen","Elder","Leader","Loner"];
     state.role=pick(rolePool);
     document.querySelectorAll("#roleOptions .option-chip").forEach(function(x){x.classList.toggle("active",x.dataset.role===state.role)});
-    state.prefix=pick(prefixes);
     state.suffix=state.role==="Loner"?"":suffixForRole(state.role);
+    state.prefix=safePrefix(state.suffix);
     document.getElementById("prefixInput").value=state.prefix;
     document.getElementById("suffixInput").value=state.suffix;
     state.fur=pick(furPalette).hex;
@@ -333,7 +353,7 @@
   });
 
   document.getElementById("resetBtn").addEventListener("click",function(){
-    state={clan:"ThunderClan",role:"Warrior",prefix:"Bramble",suffix:"claw",fur:"#8B5A2B",eyes:"#C9B45B",pattern:"striped",traits:[]};
+    state={clan:"ThunderClan",role:"Warrior",prefix:"Amber",suffix:"fern",fur:"#8B5A2B",eyes:"#C9B45B",pattern:"striped",traits:[]};
     document.getElementById("prefixInput").value=state.prefix;
     document.getElementById("suffixInput").value=state.suffix;
     document.querySelectorAll("#clanOptions .option-chip").forEach(function(x){x.classList.toggle("active",x.dataset.clan===state.clan)});

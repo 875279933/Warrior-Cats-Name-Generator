@@ -100,12 +100,12 @@
 <p>Clan cats use a prefix (usually nature) plus a suffix (skill or rank). Roll the dice or type your own.</p>
 <label for="prefixInput" style="font-size:.85rem;color:#5a3e2b;font-weight:600">Prefix</label>
 <div class="name-input-row">
-<input type="text" id="prefixInput" class="name-input" placeholder="Bramble, Frost, Holly..." maxlength="14" value="Bramble">
+<input type="text" id="prefixInput" class="name-input" placeholder="Amber, Frost, Holly..." maxlength="14" value="Amber">
 <button type="button" class="dice-btn" id="prefixDice" aria-label="Randomize prefix">&#x1F3B2;</button>
 </div>
 <label for="suffixInput" style="font-size:.85rem;color:#5a3e2b;font-weight:600;display:block;margin-top:.6rem">Suffix</label>
 <div class="name-input-row">
-<input type="text" id="suffixInput" class="name-input" placeholder="claw, heart, paw..." maxlength="14" value="claw">
+<input type="text" id="suffixInput" class="name-input" placeholder="fern, heart, paw..." maxlength="14" value="fern">
 <button type="button" class="dice-btn" id="suffixDice" aria-label="Randomize suffix">&#x1F3B2;</button>
 </div>
 </div>
@@ -156,12 +156,13 @@
 <div class="preview-panel">
 <h3>Your Cat</h3>
 <span class="cat-role-badge warrior" id="roleBadge">Warrior</span>
-<div class="cat-name-display" id="catNameDisplay">Brambleclaw</div>
+<div class="cat-name-display" id="catNameDisplay">Amberfern</div>
+<div id="canonHint" style="display:none;font-size:.8rem;color:#a4402f;background:#fdf1ec;border:1px solid #f3cdbd;border-radius:.6rem;padding:.45rem .7rem;margin:.2rem 0 .4rem;line-height:1.4"></div>
 <div class="cat-clan-line" id="catClanDisplay">of ThunderClan</div>
 <div class="preview-canvas-wrap">
 <canvas id="catCanvas" width="240" height="240" aria-label="Live portrait of your warrior cat, updating as you change the controls" role="img"></canvas>
 </div>
-<p id="catDescription" style="font-size:.85rem;color:#5a4a3a;font-style:italic;margin:.7rem .3rem;text-align:left;line-height:1.5">Brambleclaw is a warrior with warm chestnut fur, golden amber eyes, and a striped tabby coat.</p>
+<p id="catDescription" style="font-size:.85rem;color:#5a4a3a;font-style:italic;margin:.7rem .3rem;text-align:left;line-height:1.5">Amberfern is a warrior with warm chestnut fur, golden amber eyes, and a striped tabby coat.</p>
 <div id="traitList" style="margin:.5rem 0;min-height:1.5rem"></div>
 <div class="action-row">
 <button type="button" class="action-btn" id="randomizeBtn" aria-label="Randomize the entire cat">&#x1F3B2; Surprise Me</button>
@@ -216,7 +217,7 @@
 <span class="section-icon">&#x1F4D6;</span>
 <h2>How the Warrior Cats Create a Cat Game Works</h2>
 </div>
-<p>The Warrior Cats Create a Cat game follows canonical naming conventions: a <strong>prefix</strong> describing the cat or environment, paired with a <strong>suffix</strong> indicating rank or skill. Over <strong>40 prefixes</strong> and <strong>30 suffixes</strong> are drawn from the books, ensuring authentic clan names.</p>
+<p>The Warrior Cats Create a Cat game follows canonical naming conventions: a <strong>prefix</strong> describing the cat or environment, paired with a <strong>suffix</strong> indicating rank or skill. The generator draws on <strong>48 prefixes</strong> and <strong>38 suffixes</strong> built to match the naming patterns in the books, and it refuses to roll a name that already belongs to a canon character such as Firestar or Brambleclaw.</p>
 <h3>Picking the Right Suffix for Your Rank</h3>
 <p>Apprentices carry <em>-paw</em> until their ceremony. Warriors earn something that fits who they are, like <em>-heart</em>, <em>-claw</em>, or <em>-stripe</em>. Medicine cats lean toward mystical endings: <em>-pool</em>, <em>-moon</em>, <em>-whisper</em>. Leaders add <em>-star</em> once they receive their nine lives. Queens and elders keep the names they earned across seasons of service.</p>
 <h3>Why the Visual Changes As You Choose</h3>
