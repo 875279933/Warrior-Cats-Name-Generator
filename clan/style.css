@@ -78,3 +78,20 @@ footer a:hover{text-decoration:underline}
 .breadcrumb{font-size:.85rem;color:#5a4a3a;margin-bottom:1rem}
 .breadcrumb a{color:#b45a35;text-decoration:none}
 .breadcrumb a:hover{text-decoration:underline}
+.answer{border-left:4px solid #e6b422}
+.answer h2{margin-top:.6rem}
+.tbl-wrap{overflow-x:auto;margin:.8rem 0}
+table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;background:#fff;border:1px solid #f0e2d0;border-radius:.8rem}
+table.tbl th{background:#faf5ea;color:#2c3e2f;font-size:.74rem;text-transform:uppercase;letter-spacing:.4px;text-align:left;padding:.55rem .7rem;border-bottom:1px solid #ecdcc4}
+table.tbl td{padding:.55rem .7rem;border-bottom:1px solid #f3e7d6;vertical-align:top;color:#3a2a1f}
+table.tbl tr:last-child td{border-bottom:none}
+table.tbl a{color:#b45a35;font-weight:600;text-decoration:none}
+table.tbl a:hover{text-decoration:underline}
+table.tbl td strong{color:#2c3e2f}
+.idea-grid{list-style:none;padding:0;margin:.6rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.5rem .8rem}
+.idea-grid li{background:#fff;border:1px solid #f0e2d0;border-radius:.8rem;padding:.5rem .75rem;font-size:.88rem;color:#5a4a3a;line-height:1.45;margin:0}
+.idea-grid strong{color:#2c3e2f;font-weight:700}
+.info-card p a,.info-card li a{color:#b45a35;font-weight:600;text-decoration:none}
+.info-card p a:hover,.info-card li a:hover{text-decoration:underline}
+.more-link{display:inline-block;margin-top:.5rem;font-weight:700;color:#b45a35;text-decoration:none}
+.more-link:hover{text-decoration:underline}
