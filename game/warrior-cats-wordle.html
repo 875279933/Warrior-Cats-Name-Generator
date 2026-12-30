@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2c3e2f">
+<title>Warrior Cats Wordle - Daily Cat Name Guessing Game</title>
+<meta name="description" content="Guess the hidden Warrior Cats name in six tries. A new cat name every day, clues to unlock, and unlimited practice rounds. Free, no account needed.">
+<meta name="keywords" content="warrior cats wordle, wordle warrior cats, warrior cats word game, guess the warrior cat, warrior cats daily game, warrior cats guessing game">
+<meta name="author" content="Warrior Cats Name Generator">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://warriorcatsnamegenerator.net/game/warrior-cats-wordle.html">
+<link rel="alternate" hreflang="en" href="https://warriorcatsnamegenerator.net/game/warrior-cats-wordle.html">
+<link rel="alternate" hreflang="x-default" href="https://warriorcatsnamegenerator.net/game/warrior-cats-wordle.html">
+<link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+<meta property="og:title" content="Warrior Cats Wordle - Daily Cat Name Guessing Game">
+<meta property="og:description" content="Six tries to guess the day's Warrior Cats name. Colour clues, unlockable hints and a practice mode.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://warriorcatsnamegenerator.net/game/warrior-cats-wordle.html">
+<meta property="og:image" content="https://warriorcatsnamegenerator.net/images/Firestar.jpg">
+<meta property="og:image:alt" content="Firestar, a Warrior Cats character, next to the daily word game">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Warrior Cats Wordle - Daily Cat Name Guessing Game">
+<meta name="twitter:description" content="A new Warrior Cats name every day. Six guesses, colour clues, free in the browser.">
+<meta name="twitter:image" content="https://warriorcatsnamegenerator.net/images/Firestar.jpg">
+<link rel="stylesheet" href="../assets/wc-page.css">
+<style>
+.wd-game{background:#fff;border:1px solid #f0e2d0;border-radius:1.25rem;padding:1.1rem 1.2rem 1.3rem;margin:1rem 0 1.2rem;box-shadow:0 8px 16px rgba(0,0,0,.04)}
+.wd-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.7rem}
+.wd-mode{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b45a35;background:#faf5ea;border:1px solid #ecdcbf;border-radius:999px;padding:.25rem .75rem}
+.wd-hints{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.5rem;margin-bottom:.9rem}
+.wd-hint{background:#faf5ea;border:1px solid #ecdcbf;border-radius:.7rem;padding:.45rem .7rem;font-size:.82rem;color:#9a8568;line-height:1.35}
+.wd-hint b{display:block;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:#b9a17c;margin-bottom:.1rem}
+.wd-hint.open{background:#f1f8f3;border-color:#2c6b4f;color:#2c3e2f}
+.wd-hint.open b{color:#2c6b4f}
+.wd-board{--cols:8;display:grid;gap:6px;margin:0 auto .8rem;width:min(100%,calc(var(--cols) * 46px))}
+.wd-row{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:6px}
+.wd-tile{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(.95rem,3.6vw,1.35rem);text-transform:uppercase;border-radius:.5rem;border:2px solid #e6d6be;background:#fff;color:#2c3e2f;line-height:1}
+.wd-tile.filled{border-color:#b9a17c}
+.wd-tile.ok{background:#2c6b4f;border-color:#2c6b4f;color:#f2fbf4}
+.wd-tile.yn{background:#e6b422;border-color:#e6b422;color:#2c3e2f}
+.wd-tile.no{background:#e7ddcb;border-color:#e7ddcb;color:#8b7355}
+.wd-msg{min-height:1.5em;text-align:center;font-weight:600;color:#2c3e2f;font-size:.92rem;margin:.2rem 0 .3rem}
+.wd-answer{display:none;text-align:center;background:#faf5ea;border:1px solid #ecdcbf;border-radius:.8rem;padding:.6rem .8rem;margin:0 auto .9rem;max-width:520px;font-size:.9rem}
+.wd-answer.show{display:block}
+.wd-answer strong{color:#2c6b4f}
+.wd-keys{max-width:520px;margin:0 auto}
+.wd-krow{display:flex;gap:4px;justify-content:center;margin-bottom:5px}
+.wd-key{flex:1;min-width:0;padding:.72rem 0;border:1px solid #e0cfb3;border-radius:.5rem;background:#f3ead9;color:#3d2b1f;font:inherit;font-weight:700;font-size:.82rem;text-transform:uppercase;cursor:pointer}
+.wd-key.wide{flex:1.7;font-size:.68rem;letter-spacing:.03em}
+.wd-key.ok{background:#2c6b4f;border-color:#2c6b4f;color:#f2fbf4}
+.wd-key.yn{background:#e6b422;border-color:#e6b422;color:#2c3e2f}
+.wd-key.no{background:#e7ddcb;border-color:#e7ddcb;color:#a8947a}
+.wd-keys.locked .wd-key{opacity:.55;pointer-events:none}
+.wd-actions{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin-top:.9rem}
+.wd-btn{background:#2c3e2f;color:#f7d98c;border:1.5px solid #2c3e2f;border-radius:999px;padding:.6rem 1.3rem;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+.wd-btn:hover{opacity:.94}
+.wd-btn.ghost{background:#fff;color:#5a3e2b;border-color:#e6d6be;font-weight:600}
+.wd-btn:disabled{opacity:.45;cursor:default}
+.wd-stats{max-width:520px;margin:1.1rem auto 0;border-top:1px dashed #ecdcbf;padding-top:.9rem}
+.wd-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;text-align:center;margin-bottom:.7rem}
+.wd-nums span{display:block;font-size:1.25rem;font-weight:800;color:#2c3e2f}
+.wd-nums small{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:#8b7355}
+.wd-dist-row{display:flex;align-items:center;gap:.5rem;font-size:.78rem;color:#5a4a3a;margin-bottom:4px}
+.wd-dist-row i{font-style:normal;width:1rem;text-align:right;color:#8b7355}
+.wd-dist-bar{flex:1;background:#f3ead9;border-radius:.3rem;overflow:hidden}
+.wd-dist-bar span{display:block;height:1.05rem;background:#2c6b4f;color:#f2fbf4;font-size:.7rem;line-height:1.05rem;padding-left:.35rem;min-width:.6rem;border-radius:.3rem}
+.wd-stats-note{font-size:.72rem;color:#8b7355;text-align:center;margin:.4rem 0 0}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps li{counter-increment:s;position:relative;padding-left:2.1rem;margin:.55rem 0;font-size:.94rem}
+.steps li:before{content:counter(s);position:absolute;left:0;top:.1rem;width:1.45rem;height:1.45rem;border-radius:50%;background:#2c3e2f;color:#f7d98c;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+@media(max-width:640px){.wd-game{padding:1rem .8rem 1.1rem}.wd-key{padding:.62rem 0;font-size:.74rem}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Warrior Cats Wordle","url":"https://warriorcatsnamegenerator.net/game/warrior-cats-wordle.html","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Runs in any modern browser, no account needed","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A daily Warrior Cats name guessing game. Six tries, colour clues, unlockable hints and a practice mode.","isPartOf":{"@type":"WebSite","name":"Warrior Cats Name Generator","url":"https://warriorcatsnamegenerator.net/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Warrior Cats Wordle?","acceptedAnswer":{"@type":"Answer","text":"It is a daily word game for fans of Erin Hunter's Warriors books. A canon cat name is picked for the day and you get six tries to find it. Each guess shows which letters are in the name and which are in the right place, the same way Wordle works."}},{"@type":"Question","name":"How many guesses do I get?","acceptedAnswer":{"@type":"Answer","text":"Six. If the name is not solved by the sixth row, the answer is revealed and your daily streak ends. Practice mode uses the same six rows."}},{"@type":"Question","name":"Is the daily answer the same for everyone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The name is worked out from the calendar date, so every player gets the same cat on the same day. Practice rounds are random and do not affect stats."}},{"@type":"Question","name":"Do I need an account to play?","acceptedAnswer":{"@type":"Answer","text":"No. There is no signup, no email and no app. Stats and the current streak are kept in your own browser using local storage, so they stay until you clear your browser data."}},{"@type":"Question","name":"Can I play on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The grid and the on-screen keyboard are built for narrow screens, and the name length is capped at ten letters so every row fits."}},{"@type":"Question","name":"Are these real Warrior Cats characters?","acceptedAnswer":{"@type":"Answer","text":"Every answer is a canon cat from the books. Fan-made names are not used in the daily puzzle. This is a fan game and is not affiliated with Erin Hunter or HarperCollins."}},{"@type":"Question","name":"What happens if I miss a day?","acceptedAnswer":{"@type":"Answer","text":"The daily name changes at midnight, so a missed day resets the streak. The practice mode is open all the time and draws a random cat from the pool."}},{"@type":"Question","name":"Why does the game accept any letters?","acceptedAnswer":{"@type":"Answer","text":"So you can test letters without knowing a full name. Any guess of the right length is scored, which makes it a puzzle about the name's letters rather than a vocabulary test."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://warriorcatsnamegenerator.net/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://warriorcatsnamegenerator.net/game/"},{"@type":"ListItem","position":3,"name":"Wordle","item":"https://warriorcatsnamegenerator.net/game/warrior-cats-wordle.html"}]}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2752790357159920"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<a href="#game" class="skip-link">Skip to the game</a>
+<div class="container">
+<header>
+<nav class="site-nav" aria-label="Generator navigation">
+<div class="nav-row">
+<span class="nav-label">Generators</span>
+<a href="../">Name Generator</a>
+<a href="../name/">All generators</a>
+<a href="../name/warrior-cats-name-checker.html">Name checker</a>
+<a href="../clan/">Clan names</a>
+<a href="../family/">Family tree</a>
+<a href="./">Games</a>
+<a href="warrior-cats-wordle.html" class="current">Wordle</a>
+</div></nav>
+<h1>Warrior Cats Wordle<span class="subtitle">Guess the canon cat name in six tries. A new name every day, and unlimited practice rounds.</span></h1>
+<div class="breadcrumb"><a href="../">Home</a> <span>&rsaquo;</span> <a href="./">Games</a> <span>&rsaquo;</span> <span aria-current="page">Wordle</span></div>
+</header>
+<main>
+
+<section class="wd-game" id="game" aria-label="Warrior Cats word game">
+<div class="wd-top">
+<span class="wd-mode" id="wdModeLabel">Daily puzzle</span>
+</div>
+<div class="wd-hints">
+<div class="wd-hint" id="wdHint1"><b>Clue 1 &middot; Clan</b><span>Locked</span></div>
+<div class="wd-hint" id="wdHint2"><b>Clue 2 &middot; Rank</b><span>Locked</span></div>
+<div class="wd-hint" id="wdHint3"><b>Clue 3 &middot; First book</b><span>Locked</span></div>
+<div class="wd-hint" id="wdHint4"><b>Clue 4 &middot; One more hint</b><span>Locked</span></div>
+</div>
+<div class="wd-board" id="wdBoard" role="group" aria-label="Guess grid"></div>
+<div class="wd-msg" id="wdMsg" role="status" aria-live="polite"></div>
+<div class="wd-answer" id="wdAnswer"></div>
+<div class="wd-keys" id="wdKeys" aria-label="On-screen keyboard"></div>
+<div class="wd-actions">
+<button class="wd-btn" type="button" id="wdShare" disabled>Share result</button>
+<button class="wd-btn ghost" type="button" id="wdModeBtn">Practice a random name</button>
+</div>
+<div class="wd-stats">
+<div class="wd-nums">
+<div><span id="stPlayed">0</span><small>Played</small></div>
+<div><span id="stWin">0</span><small>Win %</small></div>
+<div><span id="stStreak">0</span><small>Streak</small></div>
+<div><span id="stMax">0</span><small>Best</small></div>
+</div>
+<div id="wdDist"></div>
+<p class="wd-stats-note">Daily puzzles only. Stats are saved in this browser.</p>
+</div>
+<noscript><p class="callout">The game board needs JavaScript to run. The rules, clue system and name suffix table below explain how the puzzle works.</p></noscript>
+</section>
+
+<div class="content-card">
+<p>Warrior Cats Wordle is a daily word game built on the names from Erin Hunter's books. Each day picks one canon cat, and you have six tries to work out which name it is, one letter at a time. Green means the letter is in the name and in the right place, yellow means the letter is in the name but in a different spot, and grey means that letter is not in the name at all.</p>
+<p>The game runs entirely in your browser. There is no account, no app and no waiting for a word to load, and the daily name is the same for every player on the same date.</p>
+</div>
+
+<h2>How to play</h2>
+<ol class="steps">
+<li>Type a name with the same number of letters as the row. The grid shows the length of the answer before your first guess, so you always know how many boxes to fill.</li>
+<li>Press Enter to check the row. Every tile turns green, yellow or grey, and the on-screen keyboard repeats those colors so you can see which letters are spent.</li>
+<li>Clues unlock as you miss. One more clue opens after each wrong row: Clan first, then rank, then the first book, then a plain clue about the cat.</li>
+<li>Keep going until you solve it or you run out of six rows. The answer is revealed either way, and a finished puzzle stays on screen for the rest of the day.</li>
+<li>Finish the daily puzzle and press Share result to copy a row of colored squares for a group chat.</li>
+</ol>
+
+<h2>Clues you can unlock</h2>
+<table class="tbl">
+<thead><tr><th>After this many wrong guesses</th><th>Clue</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Clan the cat belongs to</td><td>ThunderClan</td></tr>
+<tr><td>2</td><td>Rank in the Clan</td><td>Medicine cat</td></tr>
+<tr><td>3</td><td>First book the cat appears in</td><td>Fire and Ice</td></tr>
+<tr><td>4</td><td>A plain clue about the cat's life</td><td>Came from a kittypet family</td></tr>
+</tbody>
+</table>
+
+<h2>Tips for solving a Warrior Cats name</h2>
+<ul>
+<li><strong>Open with common letters.</strong> Clan names lean on the same letters: S, T, A, R, E, I, N and L appear in most of them. A first guess built from those letters rules a lot in or out.</li>
+<li><strong>You do not have to guess a real name.</strong> Any letters of the right length are accepted, so you can test a mix of likely letters before you commit to a name.</li>
+<li><strong>Watch the last letter.</strong> The ending is usually a real suffix from the books, such as -star, -paw, -pelt or -frost. Use the table below to judge what kind of cat the answer might be.</li>
+<li><strong>Let the Clan clue narrow the ending.</strong> RiverClan names often use water words (pool, stream, reed, moss), while ShadowClan names lean toward dark or marsh words (night, shadow, pine, frog).</li>
+<li><strong>Read the grey keys.</strong> Once a letter turns grey on the keyboard it is finished for the day, so keep your next guess off it.</li>
+</ul>
+
+<h2>Warrior Cats name endings and what they mean</h2>
+<p>Suffixes are not decoration. In the books they mark a cat's rank and often hint at their coat or personality, which is why they are a good place to start when the letters are still wide open.</p>
+<table class="tbl">
+<thead><tr><th>Ending</th><th>What it usually marks</th><th>Canon examples</th></tr></thead>
+<tbody>
+<tr><td><strong>-kit</strong></td><td>A kit, usually under six moons old</td><td>Mistykit, Stonekit, Mosskit</td></tr>
+<tr><td><strong>-paw</strong></td><td>An apprentice in training</td><td>Firepaw, Ravenpaw, Cinderpaw</td></tr>
+<tr><td><strong>-star</strong></td><td>A Clan leader</td><td>Bluestar, Firestar, Tallstar</td></tr>
+<tr><td><strong>-fur, -pelt</strong></td><td>A full warrior name</td><td>Bluefur, Dustpelt</td></tr>
+<tr><td><strong>-tail</strong></td><td>A full warrior name, often a tail feature</td><td>Longtail, Redtail</td></tr>
+<tr><td><strong>-claw, -fang</strong></td><td>A full warrior name, often a fighter</td><td>Tigerclaw, Yellowfang</td></tr>
+<tr><td><strong>-heart, -flight</strong></td><td>A full warrior name with a brave or swift feel</td><td>Fireheart, Brightheart</td></tr>
+<tr><td><strong>-feather, -wing</strong></td><td>A full warrior name with a light feel</td><td>Jayfeather, Dovewing</td></tr>
+<tr><td><strong>-stream, -pool</strong></td><td>A full warrior name, common in RiverClan</td><td>Silverstream, Leafpool</td></tr>
+<tr><td><strong>-leaf, -shine</strong></td><td>A full warrior name built from plants</td><td>Hollyleaf, Willowshine</td></tr>
+<tr><td><strong>-frost, -mist</strong></td><td>A full warrior name with a cold or still feel</td><td>Hawkfrost, Mistystar</td></tr>
+</tbody>
+</table>
+
+<h2>More Warrior Cats games</h2>
+<div class="internal-links">
+<a href="../game/warrior-cats-truth-or-dare.html">Truth or Dare</a>
+<a href="../game/warrior-cats-create-a-cat.html">Create a Cat</a>
+<a href="../game/warrior-cats-which-clan-are-you.html">Which Clan Are You?</a>
+<a href="../game/warrior-cats-quiz-what-cat-are-you.html">What Cat Are You?</a>
+<a href="../game/warrior-cats-stickers.html">Stickers</a>
+<a href="../game/warrior-cats-scratch-games.html">Scratch games</a>
+<a href="./">All games</a>
+<a href="../">Name generator</a>
+<a href="../clan/">Clan names</a>
+</div>
+
+<h2>Warrior Cats Wordle: questions and answers</h2>
+<div class="faq-section" aria-label="Frequently asked questions about Warrior Cats Wordle">
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="wdfaq1"><span>What is Warrior Cats Wordle?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="wdfaq1" style="display:none">
+<p>It is a daily word game for fans of Erin Hunter&#x27;s Warriors books. A canon cat name is picked for the day and you get six tries to find it. Each guess shows which letters are in the name and which are in the right place, the same way Wordle works.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="wdfaq2"><span>How many guesses do I get?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="wdfaq2" style="display:none">
+<p>Six. If the name is not solved by the sixth row, the answer is revealed and your daily streak ends. Practice mode uses the same six rows.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="wdfaq3"><span>Is the daily answer the same for everyone?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="wdfaq3" style="display:none">
+<p>Yes. The name is worked out from the calendar date, so every player gets the same cat on the same day. Practice rounds are random and do not affect stats.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="wdfaq4"><span>Do I need an account to play?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="wdfaq4" style="display:none">
+<p>No. There is no signup, no email and no app. Stats and the current streak are kept in your own browser using local storage, so they stay until you clear your browser data.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="wdfaq5"><span>Can I play on a phone?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="wdfaq5" style="display:none">
+<p>Yes. The grid and the on-screen keyboard are built for narrow screens, and the name length is capped at ten letters so every row fits.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="wdfaq6"><span>Are these real Warrior Cats characters?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="wdfaq6" style="display:none">
+<p>Every answer is a canon cat from the books. Fan-made names are not used in the daily puzzle. This is a fan game and is not affiliated with Erin Hunter or HarperCollins.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="wdfaq7"><span>What happens if I miss a day?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="wdfaq7" style="display:none">
+<p>The daily name changes at midnight, so a missed day resets the streak. The practice mode is open all the time and draws a random cat from the pool.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="wdfaq8"><span>Why does the game accept any letters?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="wdfaq8" style="display:none">
+<p>So you can test letters without knowing a full name. Any guess of the right length is scored, which makes it a puzzle about the name&#x27;s letters rather than a vocabulary test.</p>
+</div>
+</div>
+</div>
+
+</main>
+<footer>
+<p>Warrior Cats Name Generator &mdash; a fan tool, not affiliated with Erin Hunter or HarperCollins.</p>
+<div class="lang-grid">
+<a href="../de/">Deutsch</a><a href="../fr/">Fran&ccedil;ais</a><a href="../it/">Italiano</a>
+<a href="../pt/">Portugu&ecirc;s</a><a href="../es/">Espa&ntilde;ol</a><a href="../ru/">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</a>
+</div>
+<p><a href="../">Home</a> &middot; <a href="../name/">All generators</a> &middot; <a href="../clan/">Clan names</a> &middot; <a href="./">Games</a> &middot; <a href="../family/">Family tree</a></p>
+<p><a href="../about.html">About</a> &middot; <a href="../contact.html">Contact</a> &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a> &middot; <a href="../cookies.html">Cookies</a> &middot; <a href="../disclaimer.html">Disclaimer</a></p>
+</footer>
+</div>
+<script type="application/json" id="catData">[{"n":"FIRESTAR","c":"ThunderClan","r":"Leader","b":"Into the Wild","t":"Started out as a kittypet named Rusty."},{"n":"BLUESTAR","c":"ThunderClan","r":"Leader","b":"Into the Wild","t":"The leader who let a kittypet join the Clan."},{"n":"TIGERSTAR","c":"ThunderClan, later ShadowClan","r":"Leader","b":"Into the Wild","t":"Trained in ThunderClan before ruling ShadowClan."},{"n":"GRAYSTRIPE","c":"ThunderClan","r":"Warrior, later deputy","b":"Into the Wild","t":"Firestar's closest friend from his first day in the forest."},{"n":"RAVENPAW","c":"ThunderClan","r":"Apprentice","b":"Into the Wild","t":"Left the forest to live on a farm."},{"n":"SANDSTORM","c":"ThunderClan","r":"Warrior","b":"Into the Wild","t":"First appeared as an apprentice called Sandpaw."},{"n":"DUSTPELT","c":"ThunderClan","r":"Warrior","b":"Into the Wild","t":"A no-nonsense warrior, mate of Ferncloud."},{"n":"LONGTAIL","c":"ThunderClan","r":"Warrior","b":"Into the Wild","t":"One of the ThunderClan cats who sneered at Firepaw."},{"n":"YELLOWFANG","c":"ShadowClan, later ThunderClan","r":"Medicine cat","b":"Into the Wild","t":"A grumpy healer with a secret son."},{"n":"OAKHEART","c":"RiverClan","r":"Deputy","b":"Into the Wild","t":"RiverClan's deputy in the very first book."},{"n":"TALLSTAR","c":"WindClan","r":"Leader","b":"Into the Wild","t":"Led WindClan home after it was driven from its camp."},{"n":"BROKENSTAR","c":"ShadowClan","r":"Leader","b":"Into the Wild","t":"The leader who pushed WindClan out of its territory."},{"n":"REDTAIL","c":"ThunderClan","r":"Deputy","b":"Into the Wild","t":"The deputy killed early in the first book."},{"n":"WHITESTORM","c":"ThunderClan","r":"Deputy","b":"Into the Wild","t":"Bluestar's nephew, and Firestar's first deputy."},{"n":"DARKSTRIPE","c":"ThunderClan","r":"Warrior","b":"Into the Wild","t":"Tigerstar's most loyal follower in ThunderClan."},{"n":"CINDERPELT","c":"ThunderClan","r":"Medicine cat","b":"Fire and Ice","t":"Became a medicine cat after an accident on the Thunderpath."},{"n":"CLOUDTAIL","c":"ThunderClan","r":"Warrior","b":"Fire and Ice","t":"Born a kittypet and raised in the Clan."},{"n":"FERNCLOUD","c":"ThunderClan","r":"Queen","b":"A Dangerous Path","t":"Dustpelt's mate and the mother of his kits."},{"n":"DEADFOOT","c":"WindClan","r":"Deputy","b":"Into the Wild","t":"WindClan's deputy when Firepaw first joined the Clans."},{"n":"JAYFEATHER","c":"ThunderClan","r":"Medicine cat","b":"The Sight","t":"Blind healer who could walk through other cats' dreams."},{"n":"LIONBLAZE","c":"ThunderClan","r":"Warrior","b":"The Sight","t":"A golden warrior and one of the Three."},{"n":"HOLLYLEAF","c":"ThunderClan","r":"Warrior","b":"The Sight","t":"Believed the warrior code came before everything else."},{"n":"BREEZEPELT","c":"WindClan","r":"Warrior","b":"The Sight","t":"Crowfeather's son, often at odds with his father."},{"n":"SCOURGE","c":"BloodClan","r":"Leader","b":"The Darkest Hour","t":"Wore a collar studded with teeth."},{"n":"MILLIE","c":"ThunderClan","r":"Warrior","b":"Dawn","t":"Graystripe's kittypet mate who joined the Clan."}]</script>
+<script>
+(function(){
+  var CATS = JSON.parse(document.getElementById("catData").textContent);
+  var EPOCH = Date.UTC(2026, 0, 1);
+  var KEY_STATS = "wcw_stats_v1", KEY_DAILY = "wcw_daily_v1";
+  var ROWS = 6, HINT_TOTAL = 4;
+
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function dateKey(){
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function dayNumber(){
+    var d = new Date();
+    return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - EPOCH) / 86400000);
+  }
+  function gcd(a, b){ return b ? gcd(b, a % b) : a; }
+  function coprimeStep(n){
+    var cands = [7, 11, 13, 17, 19, 23, 29, 5, 3];
+    for (var i = 0; i < cands.length; i++) { if (gcd(cands[i], n) === 1) return cands[i]; }
+    return 1;
+  }
+  function dailyIndex(){
+    var n = CATS.length, step = coprimeStep(n);
+    var x = (dayNumber() * step + 5) % n;
+    if (x < 0) x += n;
+    return x;
+  }
+
+  function score(guess, answer){
+    var res = [], counts = {}, i;
+    for (i = 0; i < answer.length; i++) { counts[answer[i]] = (counts[answer[i]] || 0) + 1; }
+    for (i = 0; i < guess.length; i++) {
+      if (guess[i] === answer[i]) { res[i] = "ok"; counts[answer[i]]--; }
+    }
+    for (i = 0; i < guess.length; i++) {
+      if (!res[i]) {
+        var ch = guess[i];
+        if (counts[ch] > 0) { res[i] = "yn"; counts[ch]--; } else { res[i] = "no"; }
+      }
+    }
+    return res;
+  }
+
+  function load(key, fallback){
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      var val = JSON.parse(raw);
+      return val || fallback;
+    } catch (e) { return fallback; }
+  }
+  function save(key, val){
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+  function freshStats(){
+    return { played: 0, wins: 0, streak: 0, max: 0, dist: [0,0,0,0,0,0], lastDay: "", lastWin: false };
+  }
+
+  var stats = load(KEY_STATS, freshStats());
+  if (!stats.dist || stats.dist.length !== 6) stats = freshStats();
+  var statsBefore = JSON.stringify(stats);
+
+  var board = document.getElementById("wdBoard");
+  var keysWrap = document.getElementById("wdKeys");
+  var msgEl = document.getElementById("wdMsg");
+  var answerEl = document.getElementById("wdAnswer");
+  var modeLabel = document.getElementById("wdModeLabel");
+  var modeBtn = document.getElementById("wdModeBtn");
+  var shareBtn = document.getElementById("wdShare");
+  var hintEls = [1,2,3,4].map(function(i){ return document.getElementById("wdHint" + i); });
+
+  var S = { mode: "daily", idx: 0, answer: "", guesses: [], results: [], cur: "", done: false, won: false, day: dateKey() };
+
+  function startDaily(){
+    S.mode = "daily";
+    S.day = dateKey();
+    S.idx = dailyIndex();
+    S.answer = CATS[S.idx].n;
+    S.guesses = []; S.results = []; S.cur = ""; S.done = false; S.won = false;
+    var saved = load(KEY_DAILY, null);
+    if (saved && saved.date === S.day && saved.guesses && saved.guesses.length) {
+      S.guesses = saved.guesses.slice(0, ROWS);
+      S.results = S.guesses.map(function(g){ return score(g, S.answer); });
+      var last = S.results[S.results.length - 1];
+      S.won = last && last.every(function(x){ return x === "ok"; });
+      S.done = S.won || S.guesses.length >= ROWS;
+    }
+    render(true);
+    if (S.done) finish(true);
+  }
+
+  function startPractice(){
+    S.mode = "practice";
+    var next = S.idx;
+    while (CATS.length > 1 && next === S.idx) { next = Math.floor(Math.random() * CATS.length); }
+    S.idx = next;
+    S.answer = CATS[S.idx].n;
+    S.guesses = []; S.results = []; S.cur = ""; S.done = false; S.won = false;
+    render(true);
+    say("Practice name loaded. Six tries, hints unlock as you miss.");
+  }
+
+  function heldAt(letter, rowIdx){
+    for (var i = 0; i < S.guesses.length; i++) {
+      if (S.guesses[i][rowIdx] === letter) return S.results[i][rowIdx];
+    }
+    return "";
+  }
+
+  function buildBoard(){
+    var cols = S.answer.length;
+    board.style.setProperty("--cols", cols);
+    if (board.getAttribute("data-len") === String(cols) && board.children.length === ROWS) return;
+    board.setAttribute("data-len", cols);
+    board.innerHTML = "";
+    for (var r = 0; r < ROWS; r++) {
+      var row = document.createElement("div");
+      row.className = "wd-row";
+      for (var c = 0; c < cols; c++) {
+        var tile = document.createElement("div");
+        tile.className = "wd-tile";
+        tile.setAttribute("aria-hidden", "true");
+        row.appendChild(tile);
+      }
+      board.appendChild(row);
+    }
+  }
+
+  function hintToggle(i){
+    var el = hintEls[i - 1];
+    if (!el) return;
+    var open = S.done || S.guesses.length >= i;
+    el.classList.toggle("open", open);
+    var val = el.querySelector("span");
+    if (open) {
+      if (i === 1) val.textContent = CATS[S.idx].c;
+      else if (i === 2) val.textContent = CATS[S.idx].r;
+      else if (i === 3) val.textContent = CATS[S.idx].b;
+      else val.textContent = CATS[S.idx].t;
+    } else {
+      val.textContent = "Locked";
+    }
+  }
+
+  function render(rebuild){
+    if (rebuild) buildBoard();
+    var cols = S.answer.length;
+    var rows = board.querySelectorAll(".wd-row");
+    for (var r = 0; r < rows.length; r++) {
+      var tiles = rows[r].children;
+      for (var c = 0; c < cols; c++) {
+        var t = tiles[c], cls = "wd-tile", ch = "";
+        if (r < S.guesses.length) {
+          ch = S.guesses[r][c] || "";
+          cls += " " + S.results[r][c];
+        } else if (r === S.guesses.length && !S.done) {
+          ch = S.cur[c] || "";
+          if (ch) cls += " filled";
+        }
+        t.className = cls;
+        t.textContent = ch;
+      }
+    }
+    keysWrap.classList.toggle("locked", S.done);
+    modeLabel.textContent = S.mode === "daily" ? "Daily puzzle" : "Practice";
+    modeBtn.textContent = S.mode === "daily" ? "Practice a random name" : "Back to today's puzzle";
+    for (var i = 1; i <= HINT_TOTAL; i++) hintToggle(i);
+    var g = S.guesses.length;
+    board.setAttribute("aria-label", "Guess " + Math.min(g + 1, ROWS) + " of " + ROWS + ", " + cols + " letters");
+  }
+
+  function say(text){
+    msgEl.textContent = text || "";
+  }
+
+  function letterState(letter){
+    var best = "";
+    for (var r = 0; r < S.guesses.length; r++) {
+      for (var c = 0; c < S.guesses[r].length; c++) {
+        if (S.guesses[r][c] !== letter) continue;
+        var st = S.results[r][c];
+        if (st === "ok") return "ok";
+        if (st === "yn") best = "yn";
+        else if (!best) best = "no";
+      }
+    }
+    return best;
+  }
+
+  function paintKeys(){
+    var btns = keysWrap.querySelectorAll(".wd-key[data-key]");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i], k = b.getAttribute("data-key");
+      b.classList.remove("ok", "yn", "no");
+      var st = letterState(k);
+      if (st) b.classList.add(st);
+    }
+  }
+
+  function saveDaily(){
+    if (S.mode !== "daily") return;
+    save(KEY_DAILY, { date: S.day, guesses: S.guesses });
+  }
+
+  function updateStats(){
+    if (S.mode !== "daily") return;
+    if (stats.lastDay === S.day) return;
+    stats.played++;
+    if (S.won) {
+      stats.wins++;
+      stats.streak = (stats.lastDay === yesterday() && stats.lastWin) ? stats.streak + 1 : 1;
+      stats.dist[S.guesses.length - 1]++;
+    } else {
+      stats.streak = 0;
+    }
+    stats.max = Math.max(stats.max || 0, stats.streak);
+    stats.lastDay = S.day;
+    stats.lastWin = S.won;
+    save(KEY_STATS, stats);
+  }
+  function yesterday(){
+    var d = new Date();
+    d.setDate(d.getDate() - 1);
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  function finish(silent){
+    var cat = CATS[S.idx];
+    answerEl.classList.add("show");
+    answerEl.innerHTML = "<strong>" + cat.n + "</strong> " + "&middot; " + cat.c + " &middot; " + cat.r + " &middot; first seen in " + cat.b;
+    if (!silent) {
+      if (S.won) say("Solved in " + S.guesses.length + " of " + ROWS + ".");
+      else say("Out of tries. The name was " + cat.n + ".");
+    } else {
+      say(S.won ? "You already solved today's puzzle in " + S.guesses.length + "." : "Today's puzzle is finished. The name was " + cat.n + ".");
+    }
+    if (S.mode === "daily") updateStats();
+    shareBtn.disabled = false;
+    renderStats();
+  }
+
+  function submit(){
+    if (S.done) return;
+    var cols = S.answer.length;
+    if (S.cur.length < cols) { say("Not enough letters (" + S.cur.length + " of " + cols + ")."); return; }
+    var g = S.cur;
+    var res = score(g, S.answer);
+    S.guesses.push(g);
+    S.results.push(res);
+    S.cur = "";
+    S.won = res.every(function(x){ return x === "ok"; });
+    S.done = S.won || S.guesses.length >= ROWS;
+    saveDaily();
+    render(false);
+    paintKeys();
+    if (S.done) finish(false);
+    else say("");
+  }
+
+  function typeLetter(ch){
+    if (S.done) return;
+    var cols = S.answer.length;
+    if (S.cur.length >= cols) return;
+    S.cur += ch;
+    render(false);
+    say("");
+  }
+  function backspace(){
+    if (S.done) return;
+    if (!S.cur.length) return;
+    S.cur = S.cur.slice(0, -1);
+    render(false);
+  }
+
+  function buildKeys(){
+    var rows = ["QWERTYUIOP", "ASDFGHJKL", "\u232bZXCVBNM\u23ce"];
+    var html = "";
+    for (var r = 0; r < rows.length; r++) {
+      html += '<div class="wd-krow">';
+      for (var i = 0; i < rows[r].length; i++) {
+        var ch = rows[r][i];
+        if (ch === "\u232b") html += '<button type="button" class="wd-key wide" data-act="back" aria-label="Delete last letter">Del</button>';
+        else if (ch === "\u23ce") html += '<button type="button" class="wd-key wide" data-act="enter">Enter</button>';
+        else html += '<button type="button" class="wd-key" data-key="' + ch + '">' + ch + '</button>';
+      }
+      html += "</div>";
+    }
+    keysWrap.innerHTML = html;
+  }
+
+  keysWrap.addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest("button") : null;
+    if (!btn) return;
+    var act = btn.getAttribute("data-act");
+    if (act === "enter") submit();
+    else if (act === "back") backspace();
+    else if (btn.getAttribute("data-key")) typeLetter(btn.getAttribute("data-key"));
+    if (btn.blur) btn.blur();
+  });
+
+  document.addEventListener("keydown", function(ev){
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    var k = ev.key;
+    if (k === "Enter") { ev.preventDefault(); submit(); }
+    else if (k === "Backspace") { ev.preventDefault(); backspace(); }
+    else if (/^[a-zA-Z]$/.test(k)) { typeLetter(k.toUpperCase()); }
+  });
+
+  function shareText(){
+    var lines = [];
+    lines.push("Warrior Cats Wordle " + S.day + (S.mode === "practice" ? " (practice)" : "") + " " + (S.won ? S.guesses.length : "X") + "/" + ROWS);
+    for (var r = 0; r < S.results.length; r++) {
+      var line = "";
+      for (var c = 0; c < S.results[r].length; c++) {
+        var st = S.results[r][c];
+        line += st === "ok" ? "\ud83d\udfe9" : (st === "yn" ? "\ud83d\udfe8" : "\u2b1c");
+      }
+      lines.push(line);
+    }
+    return lines.join("\n");
+  }
+
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  shareBtn.addEventListener("click", function(){
+    if (!S.guesses.length) return;
+    var text = shareText();
+    function done(ok){
+      shareBtn.textContent = ok ? "Copied" : "Copy failed";
+      setTimeout(function(){ shareBtn.textContent = "Share result"; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(legacyCopy(text)); });
+    } else {
+      done(legacyCopy(text));
+    }
+  });
+
+  modeBtn.addEventListener("click", function(){
+    if (S.mode === "daily") startPractice(); else { startDaily(); }
+  });
+
+  function renderStats(){
+    document.getElementById("stPlayed").textContent = stats.played;
+    var pct = stats.played ? Math.round(stats.wins / stats.played * 100) : 0;
+    document.getElementById("stWin").textContent = pct;
+    document.getElementById("stStreak").textContent = stats.streak;
+    document.getElementById("stMax").textContent = stats.max || 0;
+    var max = Math.max.apply(null, stats.dist.concat([1]));
+    var box = document.getElementById("wdDist");
+    var html = "";
+    for (var i = 0; i < 6; i++) {
+      var n = stats.dist[i] || 0;
+      var w = Math.round(n / max * 100);
+      html += '<div class="wd-dist-row"><i>' + (i + 1) + '</i><div class="wd-dist-bar"><span style="width:' + (n ? Math.max(w, 8) : 8) + '%">' + (n ? n : "") + '</span></div></div>';
+    }
+    box.innerHTML = html;
+  }
+
+  buildKeys();
+  startDaily();
+  renderStats();
+})();
+</script>
+<script>
+document.querySelectorAll(".faq-toggle").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var ans=document.getElementById(btn.getAttribute("aria-controls"));
+    var open=ans.style.display==="block";
+    ans.style.display=open?"none":"block";
+    btn.setAttribute("aria-expanded",open?"false":"true");
+    btn.querySelector(".faq-icon").textContent=open?"+":"\u2212";
+  });
+});
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M9RQWWJM19"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M9RQWWJM19');
+</script>
+</body>
+</html>

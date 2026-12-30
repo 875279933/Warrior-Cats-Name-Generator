@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2c3e2f">
+<title>Warrior Cats Truth or Dare - Free Question Generator</title>
+<meta name="description" content="Play Warrior Cats Truth or Dare in the browser: tap for a random Clan-themed prompt from 64 questions. Free, no signup, kid-safe, nothing to install.">
+<meta name="keywords" content="warrior cats truth or dare, truth or dare warrior cats questions, warrior cats truth or dare generator, warrior cats party game, wcue truth or dare">
+<meta name="author" content="Warrior Cats Name Generator">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://warriorcatsnamegenerator.net/game/warrior-cats-truth-or-dare.html">
+<link rel="alternate" hreflang="en" href="https://warriorcatsnamegenerator.net/game/warrior-cats-truth-or-dare.html">
+<link rel="alternate" hreflang="x-default" href="https://warriorcatsnamegenerator.net/game/warrior-cats-truth-or-dare.html">
+<link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+<meta property="og:title" content="Warrior Cats Truth or Dare - Free Question Generator">
+<meta property="og:description" content="Tap Truth or Dare and get a random Clan-themed prompt. 36 truths, 28 dares, all free in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://warriorcatsnamegenerator.net/game/warrior-cats-truth-or-dare.html">
+<meta property="og:image" content="https://warriorcatsnamegenerator.net/images/Firestar.jpg">
+<meta property="og:image:alt" content="Firestar, a Warrior Cats character, next to the truth or dare generator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Warrior Cats Truth or Dare - Free Question Generator">
+<meta name="twitter:description" content="Sign up for a truth or risk a dare. 64 free Warrior Cats prompts, no account needed.">
+<meta name="twitter:image" content="https://warriorcatsnamegenerator.net/images/Firestar.jpg">
+<link rel="stylesheet" href="../assets/wc-page.css">
+<style>
+.tod-wrap{background:#fff;border:1px solid #f0e2d0;border-radius:1.25rem;padding:1.1rem 1.2rem;margin:1rem 0 1.2rem;box-shadow:0 8px 16px rgba(0,0,0,.04)}
+.tod-controls{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center}
+.tod-btn{background:#2c3e2f;color:#f7d98c;border:1.5px solid #2c3e2f;border-radius:999px;padding:.6rem 1.3rem;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;transition:transform .12s,opacity .12s}
+.tod-btn:hover{transform:translateY(-1px);opacity:.94}
+.tod-btn:focus-visible{outline:3px solid #e6b422;outline-offset:2px}
+.tod-btn.truth{background:#2c6b4f;border-color:#2c6b4f;color:#f2fbf4}
+.tod-btn.dare{background:#b45a35;border-color:#b45a35;color:#fff8f2}
+.tod-btn.ghost{background:#fff;color:#5a3e2b;border-color:#e6d6be;font-weight:600}
+.tod-card{margin:1rem auto 0;max-width:640px;min-height:168px;border-radius:1.1rem;padding:1.2rem 1.3rem;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#faf5ea;border:2px dashed #e6d6be;transition:background .2s,border-color .2s}
+.tod-card.m-truth{background:#f1f8f3;border:2px solid #2c6b4f}
+.tod-card.m-dare{background:#fdf3ec;border:2px solid #b45a35}
+.tod-tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.2rem .7rem;border-radius:999px;background:#2c3e2f;color:#f7d98c;margin-bottom:.6rem}
+.tod-card.m-truth .tod-tag{background:#2c6b4f;color:#f2fbf4}
+.tod-card.m-dare .tod-tag{background:#b45a35;color:#fff8f2}
+.tod-prompt{font-size:1.12rem;line-height:1.5;color:#2c3e2f;font-weight:600;margin:0;max-width:46ch}
+.tod-foot{font-size:.76rem;color:#8b7355;margin:.7rem 0 0}
+.tod-actions{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin-top:.9rem}
+.tod-count{display:block;text-align:center;font-size:.78rem;color:#8b7355;margin-top:.7rem}
+.q-list{columns:2;column-gap:1.8rem;list-style:none;padding:0;margin:.6rem 0}
+.q-list li{position:relative;padding-left:1.9rem;margin:0 0 .55rem;break-inside:avoid;font-size:.93rem;line-height:1.5}
+.q-list li:before{position:absolute;left:0;top:0;font-size:.72rem;font-weight:700;color:#b45a35;background:#faf5ea;border:1px solid #ecdcbf;border-radius:50%;width:1.35rem;height:1.35rem;display:flex;align-items:center;justify-content:center}
+.q-list.truths li:before{content:"T";color:#2c6b4f}
+.q-list.dares li:before{content:"D";color:#b45a35}
+@media(max-width:640px){.q-list{columns:1}}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps li{counter-increment:s;position:relative;padding-left:2.1rem;margin:.55rem 0;font-size:.94rem}
+.steps li:before{content:counter(s);position:absolute;left:0;top:.1rem;width:1.45rem;height:1.45rem;border-radius:50%;background:#2c3e2f;color:#f7d98c;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Warrior Cats Truth or Dare","url":"https://warriorcatsnamegenerator.net/game/warrior-cats-truth-or-dare.html","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Runs in any modern browser, no account needed","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free truth or dare prompt generator for Warrior Cats fans, with 36 truth questions and 28 family-friendly dares.","isPartOf":{"@type":"WebSite","name":"Warrior Cats Name Generator","url":"https://warriorcatsnamegenerator.net/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you play Warrior Cats Truth or Dare?","acceptedAnswer":{"@type":"Answer","text":"Everyone plays a Clan cat, either a canon character or an original one. On your turn you pick Truth or Dare. The generator draws a card, you answer the question or act out the dare, and the turn passes to the next player. A player who skips a dare takes a truth instead."}},{"@type":"Question","name":"Are these truth or dare questions appropriate for kids?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every prompt is about the books, Clans and light opinions, and the dares only ask players to talk, act or make a noise. None of them involve touching another player, sharing personal details or posting anything online."}},{"@type":"Question","name":"Do I need to know the books to play?","acceptedAnswer":{"@type":"Answer","text":"No. Some questions mention leaders, medicine cats and the warrior code, but plenty of them are about your own opinion, so a new reader can play alongside a lifelong fan."}},{"@type":"Question","name":"Can I play with only two people?","acceptedAnswer":{"@type":"Answer","text":"Yes. Two players simply alternate turns. The generator also works on its own if you want to read prompts and pick the ones that suit your group."}},{"@type":"Question","name":"What happens if someone refuses a truth?","acceptedAnswer":{"@type":"Answer","text":"Draw another card from the other deck. None of the questions ask for private information, so a refusal usually means the question is not a good fit for that player."}},{"@type":"Question","name":"Does this work for WCUE or Roblox roleplay?","acceptedAnswer":{"@type":"Answer","text":"It does. Warrior Cats: Ultimate Edition groups often play truth or dare in character between roleplay scenes, and the prompts here are about Clans, ranks and book events, so they fit that setting without needing any changes."}},{"@type":"Question","name":"Who wrote these questions?","acceptedAnswer":{"@type":"Answer","text":"They are original prompts written for this page, not copied from forums or fan wikis. The game is a fan project and is not affiliated with Erin Hunter or HarperCollins."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://warriorcatsnamegenerator.net/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://warriorcatsnamegenerator.net/game/"},{"@type":"ListItem","position":3,"name":"Truth or Dare","item":"https://warriorcatsnamegenerator.net/game/warrior-cats-truth-or-dare.html"}]}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2752790357159920"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<a href="#game" class="skip-link">Skip to the game</a>
+<div class="container">
+<header>
+<nav class="site-nav" aria-label="Generator navigation">
+<div class="nav-row">
+<span class="nav-label">Generators</span>
+<a href="../">Name Generator</a>
+<a href="../name/">All generators</a>
+<a href="../name/warrior-cats-name-checker.html">Name checker</a>
+<a href="../clan/">Clan names</a>
+<a href="../family/">Family tree</a>
+<a href="./">Games</a>
+<a href="warrior-cats-truth-or-dare.html" class="current">Truth or Dare</a>
+</div></nav>
+<h1>Warrior Cats Truth or Dare<span class="subtitle">Draw a truth or a dare for your Clan, camp or roleplay group. 64 prompts, nothing to install.</span></h1>
+<div class="breadcrumb"><a href="../">Home</a> <span>&rsaquo;</span> <a href="./">Games</a> <span>&rsaquo;</span> <span aria-current="page">Truth or Dare</span></div>
+</header>
+<main>
+
+<section class="tod-wrap" id="game" aria-label="Warrior Cats truth or dare generator">
+<h2>Truth or dare generator</h2>
+<p>Pick a side. The card disappears as soon as the next one is drawn, so read it out loud.</p>
+<div class="tod-controls">
+<button class="tod-btn truth" type="button" data-mode="truth">Truth</button>
+<button class="tod-btn dare" type="button" data-mode="dare">Dare</button>
+<button class="tod-btn ghost" type="button" data-mode="random">Random</button>
+</div>
+<div class="tod-card" id="todCard" aria-live="polite">
+<span class="tod-tag" id="todTag">Ready</span>
+<p class="tod-prompt" id="todPrompt">Choose Truth, Dare or Random and a card lands here.</p>
+<p class="tod-foot" id="todFoot">36 truths and 28 dares in the deck</p>
+</div>
+<div class="tod-actions">
+<button class="tod-btn" type="button" id="todNext">Next card</button>
+<button class="tod-btn ghost" type="button" id="todCopy">Copy prompt</button>
+</div>
+<noscript><p class="callout">The card generator needs JavaScript. The full decks of 36 truths and 28 dares are listed further down this page, so you can still play by reading them out.</p></noscript>
+</section>
+
+<div class="content-card">
+<p>Truth or dare is one of the oldest sleepover games there is, and it fits the Warriors books almost too well. In a Clan, everyone knows everyone else's business: who sneaked out of camp, who would rather talk than fight, who hid a secret on a patrol. This page turns that idea into 64 prompts you can play in a browser tab, at a sleepover, or over a Discord call.</p>
+<p>Nothing here is copied from a forum thread. The questions were written for this page, they mix book knowledge with opinion, and none of them ask a player to reveal anything personal. If you are playing on Roblox, the prompts work there too.</p>
+</div>
+
+<h2>How to play Warrior Cats truth or dare</h2>
+<ol class="steps">
+<li>Give every player a name, a Clan and a rank. You can play as a canon cat, as your own warrior name, or as your Create a Cat character from this site.</li>
+<li>On your turn, choose Truth or Dare. Choosing Random lets the generator flip a coin for you.</li>
+<li>Read the card out loud. If it is a truth, answer it. If it is a dare, act it out or make the sound.</li>
+<li>Pass the turn to the player on your left. A player who skips a dare takes a truth instead, and a player who skips both owes the group a joke in cat-speak.</li>
+</ol>
+<div class="callout"><strong>No repeats:</strong> the generator shuffles each deck and works through it before reshuffling, so a long game will not keep handing out the same card.</div>
+
+<h2>Truth questions</h2>
+<p>These are the ones that start arguments in a good way: favorites, grudges, and the parts of the books you secretly disagree with.</p>
+<ul class="q-list truths" id="truthList">
+<li>Which Clan would you join, and which Clan would you never want to live in?</li>
+<li>Who is your favorite leader from the books, and would you follow them into a battle?</li>
+<li>If you were a medicine cat, would you pass on a prophecy you did not fully understand?</li>
+<li>Which apprentice would you want as your mentor?</li>
+<li>What would your warrior name be, and what does it say about you?</li>
+<li>Have you ever cried at a scene in one of the books? Which one?</li>
+<li>If you could bring one dead cat back to StarClan, who would it be?</li>
+<li>Which Clan&#x27;s territory sounds like the most fun to explore after dark?</li>
+<li>Would you rather be a kittypet or a loner?</li>
+<li>At which Gathering would you have blurted out something you were not supposed to say?</li>
+<li>Who is the most overrated cat in the series, honestly?</li>
+<li>Which villain was actually right about something?</li>
+<li>If you found a lost kit from another Clan, would you take it home or leave it at the border?</li>
+<li>What is the worst rule in the warrior code?</li>
+<li>Which warrior would you trust to guard your camp?</li>
+<li>Have you ever named a pet, a toy or a game character after a Warrior Cats cat?</li>
+<li>Which prophecy in the books would confuse you the most?</li>
+<li>If you were leader for one day, what would your first order be?</li>
+<li>Which book made you put the series down for a while?</li>
+<li>Who would you pick as your deputy?</li>
+<li>Which death hit you the hardest?</li>
+<li>Do you prefer the old forest or the lake territories?</li>
+<li>What is one skill every warrior should have that the books never mention?</li>
+<li>Which cat would you never want to share a patrol with?</li>
+<li>Would you accept a kittypet into your Clan?</li>
+<li>Which fan theory do you actually believe?</li>
+<li>Have you ever argued with a friend about which Clan is the best?</li>
+<li>Which Clan name would you love to see in a future book?</li>
+<li>If you could ask Erin Hunter one question, what would it be?</li>
+<li>What is the funniest thing a kit has done in the series?</li>
+<li>Which cat&#x27;s name would you hate to be given?</li>
+<li>Do you think StarClan gives good advice?</li>
+<li>Which battle from the books would you want to fight in?</li>
+<li>Have you ever had a dream that you were a Clan cat?</li>
+<li>Who is the best medicine cat in the books, and why?</li>
+<li>What is your honest opinion of the warrior code&#x27;s rule about mates?</li>
+</ul>
+
+<h2>Dare challenges</h2>
+<p>Every dare is safe to do in a living room, a bedroom or a video call. Sound effects are very much encouraged.</p>
+<ul class="q-list dares" id="dareList">
+<li>Give your best battle yowl, loud enough for the next room to hear.</li>
+<li>Describe your warrior name, Clan and rank in one breath.</li>
+<li>Stalk an invisible mouse across the room, then pounce on it.</li>
+<li>Speak only in Clan cat phrases for the next two rounds.</li>
+<li>Do your best impression of a leader calling a Clan meeting.</li>
+<li>Tell everyone in ten words why your Clan is the best one.</li>
+<li>Pretend StarClan just sent you a prophecy and deliver it dramatically.</li>
+<li>Groom like a cat for ten seconds, then act as if nothing happened.</li>
+<li>Give the player on your left a warrior name and explain why it fits.</li>
+<li>Show how you would defend your camp entrance from a badger.</li>
+<li>Recite the warrior code rules you remember, stopping at five.</li>
+<li>Act out a slow-motion death scene from the books.</li>
+<li>Purr on cue for five seconds.</li>
+<li>Let the player on your left choose your Clan, then defend it.</li>
+<li>Do the loudest ThunderClan battle cry you can manage.</li>
+<li>Sing the first line of a made-up song about your Clan.</li>
+<li>Explain the lake territories to an imaginary kittypet, in a silly voice.</li>
+<li>Act out a Gathering where you are the leader who speaks last.</li>
+<li>Balance a small object on your head like a kit balancing on a fence.</li>
+<li>Whisper a warning about the Dark Forest to the player on your right.</li>
+<li>Hiss at an imaginary fox, then run from it.</li>
+<li>Invent a new herb and tell everyone what it cures.</li>
+<li>Walk across the room like a cat on a narrow tree branch.</li>
+<li>Do an impression of your favorite cat from the books.</li>
+<li>Tell a two-sentence story about a lost patrol.</li>
+<li>Give a speech to a group of kits about staying inside the nursery.</li>
+<li>Pretend you are a medicine cat treating a bee sting with the wrong herb.</li>
+<li>Say three nice things about the player on your left, in cat-speak.</li>
+</ul>
+
+<h2>Ways to stop the game going flat</h2>
+<ul>
+<li><strong>Give everyone a rank.</strong> A game runs better when one player is a nervous apprentice and another is a grumpy elder. The dares get funnier when players stay in character.</li>
+<li><strong>Vote on the best answer.</strong> One point per round for the sharpest truth or the most convincing dare. First player to five wins, then draw again.</li>
+<li><strong>Agree the skip rule first.</strong> Deciding this before the first card stops people from skipping everything they do not like.</li>
+<li><strong>Screen share the card.</strong> If you are playing over Discord or Zoom, share the tab so the whole group can read the card together.</li>
+</ul>
+
+<h2>More Warrior Cats games</h2>
+<div class="internal-links">
+<a href="../game/warrior-cats-wordle.html">Warrior Cats Wordle</a>
+<a href="../game/warrior-cats-create-a-cat.html">Create a Cat</a>
+<a href="../game/warrior-cats-which-clan-are-you.html">Which Clan Are You?</a>
+<a href="../game/warrior-cats-quiz-what-cat-are-you.html">What Cat Are You?</a>
+<a href="../game/warrior-cats-stickers.html">Stickers</a>
+<a href="../game/warrior-cats-scratch-games.html">Scratch games</a>
+<a href="./">All games</a>
+<a href="../">Name generator</a>
+<a href="../clan/">Clan names</a>
+</div>
+
+<h2>Truth or dare questions, answered</h2>
+<div class="faq-section" aria-label="Frequently asked questions about Warrior Cats truth or dare">
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="todfaq1"><span>How do you play Warrior Cats Truth or Dare?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="todfaq1" style="display:none">
+<p>Everyone plays a Clan cat, either a canon character or an original one. On your turn you pick Truth or Dare. The generator draws a card, you answer the question or act out the dare, and the turn passes to the next player. A player who skips a dare takes a truth instead.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="todfaq2"><span>Are these truth or dare questions appropriate for kids?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="todfaq2" style="display:none">
+<p>Yes. Every prompt is about the books, Clans and light opinions, and the dares only ask players to talk, act or make a noise. None of them involve touching another player, sharing personal details or posting anything online.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="todfaq3"><span>Do I need to know the books to play?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="todfaq3" style="display:none">
+<p>No. Some questions mention leaders, medicine cats and the warrior code, but plenty of them are about your own opinion, so a new reader can play alongside a lifelong fan.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="todfaq4"><span>Can I play with only two people?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="todfaq4" style="display:none">
+<p>Yes. Two players simply alternate turns. The generator also works on its own if you want to read prompts and pick the ones that suit your group.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="todfaq5"><span>What happens if someone refuses a truth?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="todfaq5" style="display:none">
+<p>Draw another card from the other deck. None of the questions ask for private information, so a refusal usually means the question is not a good fit for that player.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="todfaq6"><span>Does this work for WCUE or Roblox roleplay?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="todfaq6" style="display:none">
+<p>It does. Warrior Cats: Ultimate Edition groups often play truth or dare in character between roleplay scenes, and the prompts here are about Clans, ranks and book events, so they fit that setting without needing any changes.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-toggle" aria-expanded="false" aria-controls="todfaq7"><span>Who wrote these questions?</span><span class="faq-icon">+</span></button>
+<div class="faq-answer" id="todfaq7" style="display:none">
+<p>They are original prompts written for this page, not copied from forums or fan wikis. The game is a fan project and is not affiliated with Erin Hunter or HarperCollins.</p>
+</div>
+</div>
+</div>
+
+</main>
+<footer>
+<p>Warrior Cats Name Generator &mdash; a fan tool, not affiliated with Erin Hunter or HarperCollins.</p>
+<div class="lang-grid">
+<a href="../de/">Deutsch</a><a href="../fr/">Fran&ccedil;ais</a><a href="../it/">Italiano</a>
+<a href="../pt/">Portugu&ecirc;s</a><a href="../es/">Espa&ntilde;ol</a><a href="../ru/">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</a>
+</div>
+<p><a href="../">Home</a> &middot; <a href="../name/">All generators</a> &middot; <a href="../clan/">Clan names</a> &middot; <a href="./">Games</a> &middot; <a href="../family/">Family tree</a></p>
+<p><a href="../about.html">About</a> &middot; <a href="../contact.html">Contact</a> &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a> &middot; <a href="../cookies.html">Cookies</a> &middot; <a href="../disclaimer.html">Disclaimer</a></p>
+</footer>
+</div>
+<script>
+(function(){
+  var truthItems = document.querySelectorAll("#truthList li");
+  var dareItems = document.querySelectorAll("#dareList li");
+  var truths = [], dares = [];
+  truthItems.forEach(function(li){ truths.push(li.textContent.trim()); });
+  dareItems.forEach(function(li){ dares.push(li.textContent.trim()); });
+
+  var card = document.getElementById("todCard");
+  var tag = document.getElementById("todTag");
+  var prompt = document.getElementById("todPrompt");
+  var foot = document.getElementById("todFoot");
+  var nextBtn = document.getElementById("todNext");
+  var copyBtn = document.getElementById("todCopy");
+  var mode = "random", lastMode = null, lastText = "", drawn = 0;
+
+  function shuffled(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  var bags = { truth: [], dare: [] };
+
+  function draw(kind){
+    if (!bags[kind].length) bags[kind] = shuffled(kind === "truth" ? truths : dares);
+    var pick = bags[kind].pop();
+    if (bags[kind].length === 0 && pick === lastText) {
+      bags[kind] = shuffled(kind === "truth" ? truths : dares);
+      pick = bags[kind].pop();
+    }
+    return pick;
+  }
+
+  function show(kind){
+    if (!truths.length || !dares.length) return;
+    lastText = prompt.textContent;
+    var k = kind;
+    if (k === "random") k = Math.random() < 0.5 ? "truth" : "dare";
+    var text = draw(k);
+    card.classList.remove("m-truth", "m-dare");
+    card.classList.add(k === "truth" ? "m-truth" : "m-dare");
+    tag.textContent = k === "truth" ? "Truth" : "Dare";
+    prompt.textContent = text;
+    drawn++;
+    foot.textContent = "Card " + drawn + " - " + (k === "truth" ? "answer out loud" : "act it out");
+    lastMode = k;
+  }
+
+  document.querySelectorAll(".tod-btn[data-mode]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      mode = btn.getAttribute("data-mode");
+      show(mode);
+    });
+  });
+
+  nextBtn.addEventListener("click", function(){ show(lastMode || mode); });
+
+  copyBtn.addEventListener("click", function(){
+    var text = prompt.textContent;
+    if (!text) return;
+    function done(ok){
+      copyBtn.textContent = ok ? "Copied" : "Press Ctrl+C";
+      setTimeout(function(){ copyBtn.textContent = "Copy prompt"; }, 1400);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+    } else {
+      done(false);
+    }
+  });
+})();
+</script>
+<script>
+document.querySelectorAll(".faq-toggle").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var ans=document.getElementById(btn.getAttribute("aria-controls"));
+    var open=ans.style.display==="block";
+    ans.style.display=open?"none":"block";
+    btn.setAttribute("aria-expanded",open?"false":"true");
+    btn.querySelector(".faq-icon").textContent=open?"+":"\u2212";
+  });
+});
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M9RQWWJM19"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M9RQWWJM19');
+</script>
+</body>
+</html>
